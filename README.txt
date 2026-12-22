@@ -30,3 +30,10 @@
 对应可视化建模流程：6.传播如何起势：视觉修辞构造与情感唤醒——基于主流媒体海外传播的计算叙事研究
 对应数据集及代码仓库：Qwen3VL、YOLO&RF-DETR
 
+ 声明
+本文涉及到的代码和数据集仅供学习分享使用
+
+ 联系方式
+- 作者：Xiaokui
+- 邮箱：yzxrk1@gamil.com
+- github：https://github.com/Sharkqueen

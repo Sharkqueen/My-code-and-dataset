@@ -250,19 +250,14 @@ python -c "from datasets import load_dataset; ds = load_dataset('json', data_fil
 - 基座模型：遵循 Qwen 系列模型许可证（Qwen License），输出需遵守其使用条款
 - Unsloth / TRL / Transformers：遵循各自开源许可证（Apache-2.0 / GPL 兼容条款见原仓库）
 
-## 引用
-
-如果使用本项目，请引用：
+## 声明
 
 ```text
-Xiao, Kui. (2026). qwen3-vl-helmet-sft-dpo: SFT and DPO Alignment of Qwen3-VL-8B for Visual Grounding.
-GitHub. https://github.com/your-name/qwen3-vl-helmet-sft-dpo
+本文涉及到的代码和数据集仅供学习分享使用
 ```
-
-基座模型引用 Qwen3-VL（https://github.com/QwenLM/Qwen3-VL），训练框架引用 Unsloth（https://github.com/unslothai/unsloth）。
 
 ## 联系方式
 
-- 作者：肖奎
-- 邮箱：your-email@example.com
-- Issue：https://github.com/your-name/qwen3-vl-helmet-sft-dpo/issues
+- 作者：Xiaokui
+- 邮箱：yzxrk1@gamil.com
+- github：https://github.com/Sharkqueen

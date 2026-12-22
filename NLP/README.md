@@ -9,7 +9,7 @@
 - 数据：ATUS 2003–2025（156,647 条日记，嵌套于 23 个年份组）；Twitter15 谣言传播数据集
 - 方法：Transformer 自监督 MLM 编码 + 线性混合效应模型 / 多水平模型；图注意力网络（GAT）
 - 模型：`outcome ~ media_use + demographics + (1 | year)` + 媒介 × 宏观变量跨层交互
-- 输出：固定效应估计、随机效应方差、分年趋势图、每折评估指标、预测 CSV
+- 输出：混合线性交互效应、谣言预测评估指标和分类
 
 ## 环境依赖
 
@@ -262,17 +262,14 @@ python -c "import pandas as pd; df = pd.read_csv('data/atus/atus_2003_2025_data_
 
 MIT License（数据集请遵循 ATUS / Twitter15 官方数据源的使用条款）
 
-## 引用
-
-如果使用本项目，请引用：
+## 声明
 
 ```text
-Xiao, Kui. (2026). NLP: Media Use and Behavior Measurement with Mixed Linear Models.
-GitHub. https://github.com/your-name/NLP
+本文涉及到的代码和数据集仅供学习分享使用
 ```
 
 ## 联系方式
 
-- 作者：肖奎
-- 邮箱：your-email@example.com
-- Issue：https://github.com/your-name/NLP/issues
+- 作者：Xiaokui
+- 邮箱：yzxrk1@gamil.com
+- github：https://github.com/Sharkqueen

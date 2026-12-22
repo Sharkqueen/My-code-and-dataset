@@ -220,15 +220,14 @@ python -c "from ultralytics import YOLO; m = YOLO('yolo26/weights/yolo26n.pt'); 
 - 内置框架 `ultralytics-main/`：遵循 Ultralytics 原仓库 **AGPL-3.0** 许可证，使用时请一并遵守
 - RF-DETR：使用 Roboflow 开源的 rfdetr 包（Apache-2.0），本仓库仅附训练/推理脚本，不分发框架源码
 
-## 引用
+## 声明
 
+```text
+本文涉及到的代码和数据集仅供学习分享使用
 ```
-```
-
-框架引用 Ultralytics YOLO（https://github.com/ultralytics/ultralytics）。
 
 ## 联系方式
 
-- 作者：Xiao Kui
-- 邮箱：yzxrk1@gmail.com
-- Issue：https://github.com/your-name/yolo26-helmet-detection/issues
+- 作者：Xiaokui
+- 邮箱：yzxrk1@gamil.com
+- github：https://github.com/Sharkqueen
