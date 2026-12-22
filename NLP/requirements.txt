@@ -1,0 +1,9 @@
+pandas
+numpy
+statsmodels
+matplotlib
+torch
+torch_geometric
+scikit-learn
+pyyaml
+pdfplumber

@@ -1,0 +1,94 @@
+# ============================================================
+# 深层 GAT 谣言检测 —— 纯训练配置文件
+# 仅用于训练，不包含推理配置
+# 路径统一使用正斜杠 /，避免 Windows 反斜杠在 YAML 中被转义
+# ============================================================
+
+# ---------- 数据配置 ----------
+data:
+  # PyG InMemoryDataset 根目录（必须包含 processed/ 子目录）
+  pyg_root: "F:/NLP_Dataset/GNN/twitter16_pyg"
+
+  # processed/ 下的数据集文件名（只写文件名，不要带路径）
+  processed_name: "rumor_graphs.pt"
+
+  # 分类类别数：四分类
+  # 0 = non-rumor, 1 = false, 2 = true, 3 = unverified
+  num_classes: 4
+
+  # 交叉验证折数
+  num_folds: 5
+
+  # 类别名称，顺序必须与标签 0~3 严格一致
+  class_names:
+    - "non-rumor"    # 标签 0
+    - "false"        # 标签 1
+    - "true"         # 标签 2
+    - "unverified"   # 标签 3
+
+# ---------- 模型结构配置 ----------
+model:
+  # 输入节点特征维度，必须与 .npz 中 x 的列数一致
+  in_dim: 5000
+
+  # 隐藏层维度
+  hidden: 64
+
+  # GAT 层数（深层建议 4~8，配合残差 + LayerNorm）
+  num_layers: 6
+
+  # 多头注意力头数
+  heads: 4
+
+  # Dropout 概率
+  dropout: 0.3
+
+  # 是否使用 Jumping Knowledge
+  use_jk: true
+
+  # 图级池化方式：mean / max / mean_max
+  pool: "mean_max"
+
+# ---------- 训练配置 ----------
+train:
+  # 五折交叉验证中每折的最大训练轮数
+  epochs: 100
+
+  # 学习率
+  lr: 0.0005
+
+  # L2 正则系数
+  weight_decay: 0.00001
+
+  # 批大小，逐图训练设为 1
+  batch_size: 1
+
+  # 随机种子
+  seed: 42
+
+  # 训练设备："cuda" 或 "cpu"
+  device: "cuda"
+
+  # 每 N 轮打印一次窗口最优指标
+  print_every: 5
+
+  # 是否输出每个类别的 loss / acc / precision / recall / f1
+  report_per_class: true
+
+  # 是否在五折结束后用全部数据训练综合模型
+  train_final_model: true
+
+  # 综合模型训练轮数，不填则用 epochs
+  final_epochs: 100
+
+# ---------- 输出配置 ----------
+output:
+  # 模型保存目录
+  # 每折模型：gat_fold{1..5}_best.pt；综合模型：gat_final_best.pt
+  model_dir: "F:/NLP_Dataset/GNN/checkpoints"
+
+  # 日志和每类指标 CSV 保存目录
+  log_dir: "F:/NLP_Dataset/GNN/logs"
+
+  # 是否把每类指标保存成 CSV
+  save_per_class_report: true

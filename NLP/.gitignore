@@ -1,0 +1,21 @@
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 数据与模型权重（体积大 / 受许可约束，不入库）
+*.csv
+*.dat
+*.npz
+*.pt
+*.pth
+*.pdf
+
+# 输出与日志
+logs/
+checkpoints/
+processed/

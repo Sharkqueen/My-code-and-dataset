@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1340" viewBox="0 0 1200 1340" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <linearGradient id="gradStage1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gradStage2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="gradStage3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gradStage4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .main-title { font-size: 23px; font-weight: bold; fill: #0f172a; }
+      .sub-title { font-size: 13px; fill: #64748b; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; filter: url(#cardShadow); }
+      .col-header { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .col-title { font-size: 12px; font-weight: bold; fill: #475569; }
+      .stage-title { font-size: 15.5px; font-weight: bold; fill: #ffffff; }
+      .stage-tag { font-size: 11.5px; fill: #e2e8f0; }
+      .step-badge { rx: 6; stroke-width: 1; }
+      .step-text { font-size: 13px; font-weight: bold; }
+      .formula-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .formula { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 14.5px; fill: #0f172a; }
+      .note { font-size: 12.2px; fill: #475569; }
+      .note-bold { font-weight: bold; fill: #1e293b; }
+      .flow-arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .footer { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1340" class="bg"/>
+
+  <text x="600" y="40" text-anchor="middle" class="main-title">共词网络分析建模流程（公式推演与符号注释）</text>
+  <text x="600" y="64" text-anchor="middle" class="sub-title">1. 爬虫语料与双层设计  →  2. 共词矩阵构建（原始频次）  →  3. Gephi + Louvain 模块化社区检测  →  4. 实证结果与理论阐释</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 1：数据采集与双层语料设计 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="84" width="1100" height="248" class="card"/>
+  <path d="M 44,96 Q 44,84 56,84 L 1132,84 Q 1144,84 1144,96 L 1144,124 L 44,124 Z" fill="url(#gradStage1)"/>
+  <text x="68" y="110" class="stage-title">1. 数据采集与双层语料设计（Python 爬虫 + 预处理）</text>
+  <text x="1120" y="109" text-anchor="end" class="stage-tag">B 站鬼畜视频评论区 + 百度贴吧“鬼畜吧”帖子与评论</text>
+
+  <rect x="45" y="124" width="1098" height="26" class="col-header"/>
+  <text x="68" y="141" class="col-title">处理步骤</text>
+  <text x="268" y="141" class="col-title">数学形式与语料结构</text>
+  <text x="708" y="141" class="col-title">符号定义与双层设计说明</text>
+
+  <!-- Row 1.1 -->
+  <rect x="64" y="160" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="188" text-anchor="middle" class="step-text" fill="#1e40af">1.1 爬虫语料采集</text>
+  <rect x="264" y="160" width="424" height="34" class="formula-box"/>
+  <text x="282" y="188" class="formula">D = D_bili ∪ D_tieba ⊆ 2^W</text>
+  <text x="708" y="178" class="note">Python 爬虫采集 B 站鬼畜视频评论区与百度贴吧“鬼畜吧”</text>
+  <text x="708" y="195" class="note">的帖子与评论，构成原始语料全集 <tspan class="note-bold">D</tspan>；<tspan class="note-bold">W</tspan> 为全体词表</text>
+
+  <!-- Row 1.2 -->
+  <rect x="64" y="216" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="244" text-anchor="middle" class="step-text" fill="#1e40af">1.2 清洗与 jieba 分词</text>
+  <rect x="264" y="216" width="424" height="34" class="formula-box"/>
+  <text x="282" y="244" class="formula">d = jieba( clean(d₀) ) ⊆ W ,  ∀d ∈ D</text>
+  <text x="708" y="234" class="note">清洗无效文本（表情、广告、空白等）后用 jieba 分词，</text>
+  <text x="708" y="251" class="note">每条文本得到词语集合 <tspan class="note-bold">d</tspan>；文档–词共现关系据此统计</text>
+
+  <!-- Row 1.3 -->
+  <rect x="64" y="272" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="300" text-anchor="middle" class="step-text" fill="#1e40af">1.3 双层数据设计</text>
+  <rect x="264" y="272" width="424" height="34" class="formula-box"/>
+  <text x="282" y="300" class="formula">D_total ⊃ D_case ;  D_LYL = ⋃ₜ Dₜ</text>
+  <text x="708" y="290" class="note">总体网络＝鬼畜吧 2021–2022 全量帖评；案例网络＝6 个高播放视频；</text>
+  <text x="708" y="307" class="note">“李云龙”按 <tspan class="note-bold">t ∈ {2016–2018, 2019–2020, 2021–2022}</tspan> 三时间片做历时比较</text>
+
+  <line x1="594" y1="332" x2="594" y2="354" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 2：共词矩阵构建 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="358" width="1100" height="248" class="card"/>
+  <path d="M 44,370 Q 44,358 56,358 L 1132,358 Q 1144,358 1144,370 L 1144,398 L 44,398 Z" fill="url(#gradStage2)"/>
+  <text x="68" y="384" class="stage-title">2. 共词矩阵构建（Python · 原始共现频次建边）</text>
+  <text x="1120" y="383" text-anchor="end" class="stage-tag">不做归一化 · 不设过滤阈值</text>
+
+  <rect x="45" y="398" width="1098" height="26" class="col-header"/>
+  <text x="68" y="415" class="col-title">计算步骤</text>
+  <text x="268" y="415" class="col-title">共现统计公式</text>
+  <text x="708" y="415" class="col-title">符号定义与建边策略说明</text>
+
+  <!-- Row 2.1 -->
+  <rect x="64" y="434" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="462" text-anchor="middle" class="step-text" fill="#3730a3">2.1 共现频次定义</text>
+  <rect x="264" y="434" width="424" height="34" class="formula-box"/>
+  <text x="282" y="462" class="formula">cᵢⱼ = |{ d ∈ D : i ∈ d ∧ j ∈ d }|</text>
+  <text x="708" y="452" class="note"><tspan class="note-bold">cᵢⱼ</tspan>：词语 i 与 j 在同一条评论/帖子中共同出现的文档数；</text>
+  <text x="708" y="469" class="note"><tspan class="note-bold">fᵢ = |{ d ∈ D : i ∈ d }|</tspan> 为词语 i 的文档频率</text>
+
+  <!-- Row 2.2 -->
+  <rect x="64" y="490" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="518" text-anchor="middle" class="step-text" fill="#3730a3">2.2 共词矩阵构建</text>
+  <rect x="264" y="490" width="424" height="34" class="formula-box"/>
+  <text x="282" y="518" class="formula">A = (aᵢⱼ)ₙₓₙ ,  aᵢⱼ = cᵢⱼ ,  aᵢᵢ = fᵢ</text>
+  <text x="708" y="508" class="note">共词矩阵直接取原始共现频次建边，对角线为词语文档频率；</text>
+  <text x="708" y="525" class="note">不做 Ochiai / Jaccard 归一化、不设过滤阈值，语义直观、实现简单</text>
+
+  <!-- Row 2.3 -->
+  <rect x="64" y="546" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="574" text-anchor="middle" class="step-text" fill="#3730a3">2.3 节点强度统计</text>
+  <rect x="264" y="546" width="424" height="34" class="formula-box"/>
+  <text x="282" y="574" class="formula">kᵢ = Σⱼ aᵢⱼ</text>
+  <text x="708" y="564" class="note"><tspan class="note-bold">kᵢ</tspan>：节点强度＝词语 i 与全部词语的共现边权之和，</text>
+  <text x="708" y="581" class="note">刻画词语在网络中的活跃程度；边权即共现次数</text>
+
+  <line x1="594" y1="606" x2="594" y2="628" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 3：模块化社区检测（Gephi + Louvain） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="632" width="1100" height="360" class="card"/>
+  <path d="M 44,644 Q 44,632 56,632 L 1132,632 Q 1144,632 1144,644 L 1144,672 L 44,672 Z" fill="url(#gradStage3)"/>
+  <text x="68" y="658" class="stage-title">3. 模块化社区检测（Gephi 0.9.2 导入 · Louvain 算法）</text>
+  <text x="1120" y="657" text-anchor="end" class="stage-tag">节点=词语 · 边=共现关系 · 边权=共现次数 · 同社区节点同色</text>
+
+  <rect x="45" y="672" width="1098" height="26" class="col-header"/>
+  <text x="68" y="689" class="col-title">检测步骤</text>
+  <text x="268" y="689" class="col-title">模块度计算与优化公式</text>
+  <text x="708" y="689" class="col-title">符号定义与算法机制说明</text>
+
+  <!-- Row 3.1 -->
+  <rect x="64" y="708" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="736" text-anchor="middle" class="step-text" fill="#065f46">3.1 Gephi 网络导入</text>
+  <rect x="264" y="708" width="424" height="34" class="formula-box"/>
+  <text x="282" y="736" class="formula">G = (V, E, w) ,  wᵢⱼ = aᵢⱼ</text>
+  <text x="708" y="726" class="note">将共词矩阵导入 Gephi 0.9.2：节点 = 词语，边 = 共现关系，</text>
+  <text x="708" y="743" class="note">边权 = 共现次数（加权无向网络）</text>
+
+  <!-- Row 3.2 -->
+  <rect x="64" y="764" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="792" text-anchor="middle" class="step-text" fill="#065f46">3.2 总边权统计</text>
+  <rect x="264" y="764" width="424" height="34" class="formula-box"/>
+  <text x="282" y="792" class="formula">m = ½ Σᵢⱼ aᵢⱼ</text>
+  <text x="708" y="782" class="note"><tspan class="note-bold">m</tspan>：网络总边权，作为模块度期望项与增益计算的归一化</text>
+  <text x="708" y="799" class="note">基准（对应保持度序列的配置零模型）</text>
+
+  <!-- Row 3.3 -->
+  <rect x="64" y="820" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="848" text-anchor="middle" class="step-text" fill="#065f46">3.3 模块度目标函数</text>
+  <rect x="264" y="820" width="424" height="34" class="formula-box"/>
+  <text x="282" y="848" class="formula">Q = (1/2m) Σᵢⱼ ( aᵢⱼ − kᵢkⱼ/2m ) δ(cᵢ, cⱼ)</text>
+  <text x="708" y="838" class="note"><tspan class="note-bold">δ(cᵢ,cⱼ)=1</tspan> 当 i、j 同社区，否则为 0；Q＝社区内实际边权</text>
+  <text x="708" y="855" class="note">超出配置零模型期望的比例，Q 越大社区划分越显著</text>
+
+  <!-- Row 3.4 -->
+  <rect x="64" y="876" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="904" text-anchor="middle" class="step-text" fill="#065f46">3.4 Louvain 贪心移动</text>
+  <rect x="264" y="876" width="424" height="34" class="formula-box"/>
+  <text x="282" y="904" class="formula">ΔQ = (Σᵢₙ+kᵢ,ᵢₙ)/2m − ((Σₜₒₜ+kᵢ)/2m)²</text>
+  <text x="708" y="894" class="note">逐点计算节点 i 移入邻近社区的模块度增益，增益为正即移入；</text>
+  <text x="708" y="911" class="note">迭代至 Q 局部最大，输出每节点的社区编号 <tspan class="note-bold">c(i)</tspan></text>
+
+  <!-- Row 3.5 -->
+  <rect x="64" y="932" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="960" text-anchor="middle" class="step-text" fill="#065f46">3.5 社区着色映射</text>
+  <rect x="264" y="932" width="424" height="34" class="formula-box"/>
+  <text x="282" y="960" class="formula">node → Partition( c(i) ) → 同社区同色</text>
+  <text x="708" y="950" class="note">按 Modularity Class 属性经 Partition 分配颜色，边按两端节点</text>
+  <text x="708" y="967" class="note">社区归属着色；颜色为随机映射，仅作社区区分标记</text>
+
+  <line x1="594" y1="992" x2="594" y2="1014" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 4：实证结果与理论阐释 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1018" width="1100" height="276" class="card"/>
+  <path d="M 44,1030 Q 44,1018 56,1018 L 1132,1018 Q 1144,1018 1144,1030 L 1144,1058 L 44,1058 Z" fill="url(#gradStage4)"/>
+  <text x="68" y="1044" class="stage-title">4. 实证结果与理论阐释（社区结构 → 话语主题归纳 → 理论对应）</text>
+  <text x="1120" y="1043" text-anchor="end" class="stage-tag">总体网络 · 历时网络 · 案例网络</text>
+
+  <rect x="45" y="1058" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1075" class="col-title">分析层面</text>
+  <text x="268" y="1075" class="col-title">社区结构与中心词演化</text>
+  <text x="708" y="1075" class="col-title">话语主题归纳与理论定位</text>
+
+  <!-- Row 4.1 -->
+  <rect x="64" y="1094" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1122" text-anchor="middle" class="step-text" fill="#9f1239">4.1 总体网络</text>
+  <rect x="264" y="1094" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1122" class="formula">{Cₖ}ₖ₌₁..₄ = Louvain( A_total )</text>
+  <text x="708" y="1112" class="note">4 类主题社区：视频制作 / 观看传播 / 其他趣缘 / 分享；社区内聚性强、边界清晰，</text>
+  <text x="708" y="1129" class="note">互动以兴趣讨论为绝对主成分——<tspan class="note-bold">趣缘共同体的结构证据</tspan></text>
+
+  <!-- Row 4.2 -->
+  <rect x="64" y="1160" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1188" text-anchor="middle" class="step-text" fill="#9f1239">4.2 历时网络（李云龙）</text>
+  <rect x="264" y="1160" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1188" class="formula">中心词迁移：内容讨论型 → 记忆怀旧型</text>
+  <text x="708" y="1176" class="note">中心节点由“旅长、团长、开炮、抗日”（2016–2018，内容讨论）迁移至“考古、</text>
+  <text x="708" y="1193" class="note">重温、经典、收藏夹、时代”（2021–2022，怀旧主导）——</text>
+  <text x="708" y="1210" class="note"><tspan class="note-bold">知名视频评论区被证实为记忆场域</tspan></text>
+
+  <!-- Row 4.3 -->
+  <rect x="64" y="1226" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1254" text-anchor="middle" class="step-text" fill="#9f1239">4.3 案例网络</text>
+  <rect x="264" y="1226" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1254" class="formula">社区 C ↔ 理论定位（一一对应）</text>
+  <text x="708" y="1244" class="note">“爷青回、情怀、泪目”抒情社区（集体记忆象征符号的确认）；“百姓、人心、社稷”</text>
+  <text x="708" y="1261" class="note">民本社区（主流价值认同）；“梦想/理想”与“现实/后果”对立社区（<tspan class="note-bold">人生价值反思</tspan>）</text>
+
+  <text x="600" y="1322" text-anchor="middle" class="footer">共词网络分析全流程：爬虫语料 → 清洗分词 → 原始共现频次矩阵（不归一化、不设阈值） → Gephi 0.9.2 导入 → Louvain 模块度社区检测 → 同社区同色 → 主题归纳与理论阐释</text>
+</svg>

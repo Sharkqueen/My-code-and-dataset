@@ -1,0 +1,27 @@
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 模型权重与训练输出（体积大 / 可重新训练生成）
+*.ckpt
+*.pth
+*.engine
+runs/
+rf_detr/output/checkpoint*
+rf_detr/output/last*
+rf_detr/output/checkpoint_best*
+
+# 推理输出视频
+Evaluate/predict/
+Evaluate/video1_annotated.mp4
+*.avi
+
+# 检测点缓存
+*.cache

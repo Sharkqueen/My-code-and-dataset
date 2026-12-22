@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "请检测图中所有目标，输出类别、置信度和边界框坐标（JSON 格式）。",
+    "chosen": "1",
+    "rejected": "```json\n[\n    {\n        \"category\": \"人\",\n        \"confidence\": 0.98,\n        \"bbox\": [228, 100, 358, 350]\n    }\n]\n```",
+    "image": "F:\\CNN_Dataset\\yolo_example\\HelmetDataset-YOLO\\HelmetDataset-YOLO-Test\\t1.webp"
+  },
+  {
+    "prompt": "请检测图中所有目标，输出类别、置信度和边界框坐标（JSON 格式）。",
+    "chosen": "s",
+    "rejected": "```json\n[\n    {\n        \"category\": \"人\",\n        \"confidence\": 0.98,\n        \"bbox\": [120, 100, 300, 400]\n    }\n]\n```",
+    "image": "F:\\CNN_Dataset\\yolo_example\\HelmetDataset-YOLO\\HelmetDataset-YOLO-Test\\t10.webp"
+  }
+]

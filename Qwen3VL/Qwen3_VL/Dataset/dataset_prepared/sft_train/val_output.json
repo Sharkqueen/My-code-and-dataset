@@ -1,0 +1,236 @@
+[
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new0.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      308,\n      61,\n      415,\n      203\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      153,\n      99,\n      269,\n      210\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      103,\n      354,\n      994,\n      996\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      610,\n      588,\n      750,\n      653\n    ],\n    \"label\": \"number\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new113.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      115,\n      788,\n      289,\n      908\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      397,\n      4,\n      607,\n      135\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      588,\n      39,\n      724,\n      180\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      108,\n      359,\n      933,\n      990\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new115.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      476,\n      638,\n      603,\n      693\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      459,\n      358,\n      980,\n      974\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      677,\n      142,\n      800,\n      262\n    ],\n    \"label\": \"with helmet\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new127.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      761,\n      3,\n      899,\n      190\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      148,\n      6,\n      284,\n      193\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      139,\n      609,\n      380,\n      683\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      3,\n      264,\n      483,\n      986\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      490,\n      280,\n      996,\n      993\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      500,\n      641,\n      735,\n      748\n    ],\n    \"label\": \"number\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new137.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      355,\n      596,\n      661,\n      622\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      51,\n      299,\n      952,\n      959\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      352,\n      27,\n      586,\n      171\n    ],\n    \"label\": \"no helmet\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new26.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      485,\n      7,\n      576,\n      168\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      404,\n      11,\n      489,\n      171\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      336,\n      253,\n      740,\n      995\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      492,\n      777,\n      604,\n      851\n    ],\n    \"label\": \"number\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new28.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      365,\n      41,\n      584,\n      175\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      55,\n      190,\n      980,\n      942\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      685,\n      680,\n      891,\n      748\n    ],\n    \"label\": \"number\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new4.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      359,\n      749,\n      684,\n      825\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      238,\n      25,\n      520,\n      174\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      54,\n      275,\n      995,\n      994\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new47.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      83,\n      705,\n      223,\n      791\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      102,\n      304,\n      950,\n      949\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      431,\n      46,\n      626,\n      191\n    ],\n    \"label\": \"with helmet\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new49.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      319,\n      671,\n      684,\n      737\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      126,\n      106,\n      423,\n      222\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      419,\n      85,\n      698,\n      212\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      54,\n      579,\n      913,\n      947\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new56.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      385,\n      51,\n      626,\n      256\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      24,\n      515,\n      981,\n      987\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      400,\n      834,\n      755,\n      899\n    ],\n    \"label\": \"number\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new74.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      273,\n      662,\n      545,\n      758\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      351,\n      15,\n      617,\n      157\n    ],\n    \"label\": \"no helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      95,\n      561,\n      729,\n      987\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new80.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      430,\n      691,\n      599,\n      767\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      433,\n      271,\n      978,\n      955\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      630,\n      58,\n      811,\n      191\n    ],\n    \"label\": \"with helmet\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new86.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      171,\n      789,\n      346,\n      856\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      92,\n      343,\n      891,\n      960\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      395,\n      137,\n      635,\n      280\n    ],\n    \"label\": \"with helmet\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new89.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      526,\n      115,\n      634,\n      248\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      688,\n      715,\n      771,\n      804\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      408,\n      287,\n      798,\n      957\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new9.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      434,\n      422,\n      518,\n      486\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      339,\n      691,\n      403,\n      722\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      325,\n      544,\n      658,\n      847\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new94.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      494,\n      652,\n      613,\n      717\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      131,\n      322,\n      676,\n      932\n    ],\n    \"label\": \"motor\"\n  },\n  {\n    \"bbox_2d\": [\n      346,\n      130,\n      499,\n      248\n    ],\n    \"label\": \"with helmet\"\n  }\n]"
+      }
+    ]
+  },
+  {
+    "image": "HelmetDataset-YOLO-Val\\images\\new98.png",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\n请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+      },
+      {
+        "from": "gpt",
+        "value": "[\n  {\n    \"bbox_2d\": [\n      395,\n      229,\n      546,\n      305\n    ],\n    \"label\": \"with helmet\"\n  },\n  {\n    \"bbox_2d\": [\n      336,\n      560,\n      467,\n      621\n    ],\n    \"label\": \"number\"\n  },\n  {\n    \"bbox_2d\": [\n      99,\n      383,\n      541,\n      767\n    ],\n    \"label\": \"motor\"\n  }\n]"
+      }
+    ]
+  }
+]

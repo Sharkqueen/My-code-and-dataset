@@ -1,0 +1,30 @@
+# ========== 训练集 ==========
+image_dir: 'F:\CNN_Dataset\yolo_example\HelmetDataset-YOLO\HelmetDataset-YOLO-Train\images'
+label_dir: 'F:\CNN_Dataset\yolo_example\HelmetDataset-YOLO\HelmetDataset-YOLO-Train\labels'
+train_output_json: 'F:\Python-Project\Qwen3_VL\Dataset\dataset_prepared\train_output.jsonl'
+
+# ========== 验证集 ==========
+val_image_dir: 'F:\CNN_Dataset\yolo_example\HelmetDataset-YOLO\HelmetDataset-YOLO-Val\images'
+val_label_dir: 'F:\CNN_Dataset\yolo_example\HelmetDataset-YOLO\HelmetDataset-YOLO-Val\labels'
+val_output_json: 'F:\Python-Project\Qwen3_VL\Dataset\dataset_prepared\val_output.jsonl'
+
+# ========== 测试集 ==========
+test_image_dir: 'F:\CNN_Dataset\yolo_example\HelmetDataset-YOLO\HelmetDataset-YOLO-Test'
+#test_label_dir: "/path/to/your/yolo_dataset/test/labels"
+#test_output_json: "/path/to/output/test_annotations.json/test_output.json"
+
+# ========== 公共配置 ==========
+class_names:
+  0: motor
+  1: no helmet
+  2: number
+  3: with helmet
+
+prompt: "请定位图像中的所有目标，并以 JSON 格式输出边界框坐标。"
+
+extensions:
+  - ".jpg"
+  - ".jpeg"
+  - ".png"
+  - ".bmp"
+  - ".webp"

@@ -1,0 +1,131 @@
+# ============================================================
+# Unsloth 多模态模型 SFT 微调配置
+# 对应脚本: sft_train.py
+# 说明: 所有键名必须与脚本中 cfg["xxx"]["yyy"] 的读取路径一致
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. 模型配置 (对应 model_cfg = cfg["model"])
+# ------------------------------------------------------------
+model:
+  # 模型名称或本地路径，传给 FastVisionModel.from_pretrained(model_name=...)
+  # 例: "unsloth/Qwen2-VL-7B-Instruct-bnb-4bit"
+  name: "unsloth/Qwen2-VL-7B-Instruct-bnb-4bit"
+
+  # 最大序列长度（含图像 token + 文本 token）
+  # 多模态场景下建议留足空间，否则图文会被截断
+  max_seq_length: 2048
+
+  # 是否以 4bit 量化加载（QLoRA）
+  # 显存紧张时设为 true；全参数/bf16 微调时设为 false
+  load_in_4bit: true
+
+  # 梯度检查点策略，传给 use_gradient_checkpointing
+  # 可选: "unsloth"（Unsloth 优化版，省显存） / true / false
+  gradient_checkpointing: "unsloth"
+
+
+# ------------------------------------------------------------
+# 2. LoRA / QLoRA 配置 (对应 lora_cfg = cfg["lora"])
+# ------------------------------------------------------------
+lora:
+  # ---- 多模态微调粒度控制 ----
+  # 是否微调视觉编码器层（图像理解能力）
+  finetune_vision_layers: true
+  # 是否微调语言模型层（文本生成能力）
+  finetune_language_layers: true
+  # 是否微调注意力模块
+  finetune_attention_modules: true
+  # 是否微调 MLP 模块
+  finetune_mlp_modules: true
+
+  # ---- LoRA 超参数 ----
+  # LoRA 秩（rank），越大表达能力越强但显存/参数越多，常用 8/16/32/64
+  r: 16
+  # LoRA 缩放系数，通常为 r 的 1~2 倍
+  alpha: 16
+  # LoRA dropout，防止过拟合；0.0 表示关闭
+  dropout: 0.0
+  # bias 训练策略: "none" / "all" / "lora_only"
+  bias: "none"
+  # 随机种子，保证 LoRA 初始化可复现
+  seed: 3407
+  # 是否使用 rsLoRA（秩稳定 LoRA），大 rank 时可开启
+  use_rslora: false
+  # LoftQ 量化配置；一般保持 null 即可
+  loftq_config: null
+
+
+# ------------------------------------------------------------
+# 3. 数据集配置 (对应 data_cfg = cfg["dataset"])
+# ------------------------------------------------------------
+dataset:
+  # 数据集格式，传给 load_dataset(format, ...)
+  # 可选: "json" / "csv" / "parquet" / "imagefolder" 等
+  format: "json"
+
+  # 训练集文件路径（可为单个文件或文件列表）
+  # 路径建议使用绝对路径，避免受运行目录影响
+  train_file: "/Train/Sft_train/data/train.json"
+
+  # 数据集划分，默认 "train"
+  split: "train"
+
+  # 可选：验证集文件路径；留空则不启用验证
+  # eval_file: "/Train/Sft_train/data/eval.json"
+  eval_file: null
+
+
+# ------------------------------------------------------------
+# 4. 训练参数 (对应 train_cfg = cfg["training"])
+# 这些键会传给 SFTConfig
+# ------------------------------------------------------------
+training:
+  # 输出目录（checkpoint、日志、最终 adapter 默认都在这里）
+  output_dir: "/Train/Sft_train/output"
+
+  # 单卡 batch size
+  per_device_train_batch_size: 1
+  # 梯度累积步数，等效 batch = batch_size * grad_accum * GPU 数
+  gradient_accumulation_steps: 8
+
+  # 学习率（脚本中用 float() 转换，建议写小数）
+  learning_rate: 2.0e-4
+
+  # 训练轮数
+  num_train_epochs: 1
+
+  # 学习率调度器类型
+  # 可选: "linear" / "cosine" / "cosine_with_restarts" / "constant" 等
+  lr_scheduler_type: "cosine"
+
+  # warmup 比例（占总步数的比例），0~1
+  warmup_ratio: 0.03
+
+  # 权重衰减
+  weight_decay: 0.01
+
+  # 优化器；8bit 优化器可省显存
+  # 可选: "adamw_8bit" / "adamw_torch" / "paged_adamw_8bit" 等
+  optim: "adamw_8bit"
+
+  # 混合精度：bf16 与 fp16 二选一（A100/30系以上建议 bf16）
+  bf16: true
+  fp16: false
+
+  # 日志打印间隔（步）
+  logging_steps: 10
+  # checkpoint 保存间隔（步）
+  save_steps: 100
+  # 最多保留的 checkpoint 数量
+  save_total_limit: 2
+
+  # 随机种子
+  seed: 3407
+
+  # 上报后端，空列表表示不上报
+  # 可选: ["wandb"] / ["tensorboard"] / []
+  report_to: []
+
+  # 可选：LoRA adapter 保存目录；不写则默认 output_dir/lora_adapter
+  # save_adapter_dir: "/Train/Sft_train/output/lora_adapter"

@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2790" viewBox="0 0 1200 1960" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <linearGradient id="gradStage1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gradStage2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="gradStage3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gradStage4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="gradStage5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9a3412"/><stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gradStage6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .main-title { font-size: 23px; font-weight: bold; fill: #0f172a; }
+      .sub-title { font-size: 13px; fill: #64748b; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; filter: url(#cardShadow); }
+      .col-header { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .col-title { font-size: 12px; font-weight: bold; fill: #475569; }
+      .stage-title { font-size: 15.5px; font-weight: bold; fill: #ffffff; }
+      .stage-tag { font-size: 11.5px; fill: #e2e8f0; }
+      .step-badge { rx: 6; stroke-width: 1; }
+      .step-text { font-size: 13px; font-weight: bold; }
+      .formula-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .formula { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 14px; fill: #0f172a; }
+      .formula-sm { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 12.5px; fill: #0f172a; }
+      .note { font-size: 12.2px; fill: #475569; }
+      .note-bold { font-weight: bold; fill: #1e293b; }
+      .flow-arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .sub { font-size: 10px; }
+      .sup { font-size: 10px; }
+      .footer { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="2790" class="bg"/>
+
+  <text x="600" y="40" text-anchor="middle" class="main-title">媒介使用与行为半径、生活节奏——Transformer 嵌入 + 线性混合效应建模流程（公式推演）</text>
+  <text x="600" y="64" text-anchor="middle" class="sub-title">1. 核心假设  →  2. ATUS 四表清洗融合  →  3. Transformer 自监督编码与行为测量  →  4. 线性混合效应模型  →  5. 实证结果  →  6. 结论</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 1：核心假设与研究设计 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="84" width="1100" height="248" class="card"/>
+  <path d="M 44,96 Q 44,84 56,84 L 1132,84 Q 1144,84 1144,96 L 1144,124 L 44,124 Z" fill="url(#gradStage1)"/>
+  <text x="68" y="110" class="stage-title">1. 核心假设与研究设计（ATUS 2003–2025 时间日记）</text>
+  <text x="1120" y="109" text-anchor="end" class="stage-tag">H1 松茧 · H2 媒介差异 · H3 宏观调节 · H4 个体分层</text>
+
+  <rect x="45" y="124" width="1098" height="26" class="col-header"/>
+  <text x="68" y="141" class="col-title">设定步骤</text>
+  <text x="268" y="141" class="col-title">假设表述与数据结构</text>
+  <text x="708" y="141" class="col-title">说明</text>
+
+  <!-- Row 1.1 -->
+  <rect x="64" y="160" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="188" text-anchor="middle" class="step-text" fill="#1e40af">1.1 核心假设</text>
+  <rect x="264" y="160" width="424" height="34" class="formula-box"/>
+  <text x="282" y="188" class="formula">H₁ 松茧 · H₂ 媒介差异 · H₃ 宏观调节 · H₄ 个体相关</text>
+  <text x="708" y="178" class="note"><tspan class="note-bold">H1</tspan>：媒介使用扩大行为半径（“松茧”）；<tspan class="note-bold">H2</tspan>：媒介效应因类型与目的而异；</text>
+  <text x="708" y="195" class="note"><tspan class="note-bold">H3</tspan>：宏观环境调节媒介效应；<tspan class="note-bold">H4</tspan>：教育、收入、性别与两个结局相关</text>
+
+  <!-- Row 1.2 -->
+  <rect x="64" y="216" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="244" text-anchor="middle" class="step-text" fill="#1e40af">1.2 数据来源</text>
+  <rect x="264" y="216" width="424" height="34" class="formula-box"/>
+  <text x="282" y="244" class="formula">ATUS 2003–2025 活动日记 + 年度失业率 / CPI</text>
+  <text x="708" y="234" class="note">美国时间使用调查（ATUS）活动日记；失业率与 CPI 取自公开数据；</text>
+  <text x="708" y="251" class="note">日记嵌套于 23 个年份组，构成“个体—年份”两层数据结构</text>
+
+  <!-- Row 1.3 -->
+  <rect x="64" y="272" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="300" text-anchor="middle" class="step-text" fill="#1e40af">1.3 建模样本</text>
+  <rect x="264" y="272" width="424" height="34" class="formula-box"/>
+  <text x="282" y="300" class="formula">工时模型 N=123,123 ; 半径 / 节奏模型 N=156,647</text>
+  <text x="708" y="290" class="note">非在职者无通常工时记录，属结构性缺失，故工时模型样本较小；</text>
+  <text x="708" y="307" class="note">行为半径与生活节奏模型使用全样本</text>
+
+  <line x1="594" y1="332" x2="594" y2="354" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 2：数据清洗与融合 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="358" width="1100" height="304" class="card"/>
+  <path d="M 44,370 Q 44,358 56,358 L 1132,358 Q 1144,358 1144,370 L 1144,398 L 44,398 Z" fill="url(#gradStage2)"/>
+  <text x="68" y="384" class="stage-title">2. 数据清洗与融合（四表流水线 → 16 列分析表）</text>
+  <text x="1120" y="383" text-anchor="end" class="stage-tag">atusact · atuscps · atussum · 融合表</text>
+
+  <rect x="45" y="398" width="1098" height="26" class="col-header"/>
+  <text x="68" y="415" class="col-title">处理表</text>
+  <text x="268" y="415" class="col-title">转换与清洗规则（公式化）</text>
+  <text x="708" y="415" class="col-title">细节说明</text>
+
+  <!-- Row 2.1 -->
+  <rect x="64" y="434" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="462" text-anchor="middle" class="step-text" fill="#3730a3">2.1 活动明细表 atusact</text>
+  <rect x="264" y="434" width="424" height="34" class="formula-box"/>
+  <text x="282" y="448" class="formula-sm">TRCODE_1 = "t" + T1‖T2‖T3 （01,01,01 → t010101）</text>
+  <text x="282" y="463" class="formula-sm">TRTIMECODE = ⌊开始时刻(分) / 10⌋ ∈ {0,…,143}</text>
+  <text x="708" y="452" class="note">三列按字符串读入保留前导零，t 码与官方活动词典一一对应；</text>
+  <text x="708" y="469" class="note">缺失行与 TUACTDUR&lt;0 行删除；按 ID + 活动序号排序</text>
+
+  <!-- Row 2.2 -->
+  <rect x="64" y="490" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="518" text-anchor="middle" class="step-text" fill="#3730a3">2.2 人员信息表 atuscps</text>
+  <rect x="264" y="490" width="424" height="34" class="formula-box"/>
+  <text x="282" y="504" class="formula-sm">PESEX: 2→1, 1→0（女=1） ; PEMLR: 1–2→1, 3–7→0</text>
+  <text x="282" y="519" class="formula-sm">UsualHours = PEHRUSLT（在职）, = 0（非在职）</text>
+  <text x="708" y="508" class="note">PEMLR 先删 −1（调查范围外）；范围过滤：收入 1–20、教育 31–85、年龄 15–85；</text>
+  <text x="708" y="525" class="note">PEHRUSLT 0–99 仅在职者过滤——非在职 −1 属定义性缺失，删值不删行</text>
+
+  <!-- Row 2.3 -->
+  <rect x="64" y="546" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="574" text-anchor="middle" class="step-text" fill="#3730a3">2.3 活动汇总表 atussum</text>
+  <rect x="264" y="546" width="424" height="34" class="formula-box"/>
+  <text x="282" y="574" class="formula-sm">Media = { t020904, t150101, t120303, t120305, t120308 }</text>
+  <text x="708" y="564" class="note">五个媒介使用时长列（分钟）：家务邮件、志愿电脑、休闲电视、</text>
+  <text x="708" y="581" class="note">休闲广播、休闲电脑；当日时长加总，作为 H1/H2 的自变量</text>
+
+  <!-- Row 2.4 -->
+  <rect x="64" y="602" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="630" text-anchor="middle" class="step-text" fill="#3730a3">2.4 融合表</text>
+  <rect x="264" y="602" width="424" height="34" class="formula-box"/>
+  <text x="282" y="630" class="formula-sm">InnerJoin(TUCASEID) → 16 列 CSV ; N = 156,647</text>
+  <text x="708" y="620" class="note">四表内连接、逐表去重；distance_to_work 空值行删除（剔除当天无工作活动者）；</text>
+  <text x="708" y="637" class="note">按 TUCASEID 前 4 位推导 Year；输出 atus_2003_2025_data_final_attention_v0.csv</text>
+
+  <line x1="594" y1="662" x2="594" y2="684" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 3：Transformer 自监督编码与行为测量 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="688" width="1100" height="480" class="card"/>
+  <path d="M 44,700 Q 44,688 56,688 L 1132,688 Q 1144,688 1144,700 L 1144,728 L 44,728 Z" fill="url(#gradStage3)"/>
+  <text x="68" y="714" class="stage-title">3. Transformer 自监督编码与行为测量（无标签表示学习）</text>
+  <text x="1120" y="713" text-anchor="end" class="stage-tag">活动嵌入 + 144 时刻槽位置编码 → MLM → 上下文向量 hᵢ</text>
+
+  <rect x="45" y="728" width="1098" height="26" class="col-header"/>
+  <text x="68" y="745" class="col-title">编码 / 测量步骤</text>
+  <text x="268" y="745" class="col-title">计算公式</text>
+  <text x="708" y="745" class="col-title">机制说明</text>
+
+  <!-- Row 3.1 -->
+  <rect x="64" y="764" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="792" text-anchor="middle" class="step-text" fill="#065f46">3.1 输入编码</text>
+  <rect x="264" y="764" width="424" height="34" class="formula-box"/>
+  <text x="282" y="792" class="formula">Eᵢ = Emb(TRCODE) + PosEmb(slot) , slot ∈ 0..143</text>
+  <text x="708" y="782" class="note">144 行可学习时刻槽嵌入取代余弦位置编码：时刻单调递增，编码“几点做”</text>
+  <text x="708" y="799" class="note">的同时自然保留先后顺序；活动代码与时刻槽分别查两张独立嵌入表</text>
+
+  <!-- Row 3.2 -->
+  <rect x="64" y="820" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="848" text-anchor="middle" class="step-text" fill="#065f46">3.2 MLM 自监督训练</text>
+  <rect x="264" y="820" width="424" height="34" class="formula-box"/>
+  <text x="282" y="848" class="formula">L = CE( f_θ(h_{−mask}) , trcode_masked ) , mask≈2%</text>
+  <text x="708" y="838" class="note">随机遮盖约 2% 活动编码，依据其余序列与发生时刻预测被遮活动；</text>
+  <text x="708" y="855" class="note">不接触任何结局或自变量标签，嵌入只从共现结构与钟点分布中学习</text>
+
+  <!-- Row 3.3 -->
+  <rect x="64" y="876" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="904" text-anchor="middle" class="step-text" fill="#065f46">3.3 注意力加权聚合</text>
+  <rect x="264" y="876" width="424" height="34" class="formula-box"/>
+  <text x="282" y="904" class="formula">h̄ = (1/N)Σᵢhᵢ ; wᵢ = softmax(hᵢ·h̄/√H) ; d = Σᵢwᵢhᵢ</text>
+  <text x="708" y="894" class="note">主干活动与整体样貌贴合度高、权重占优，边缘片段自动降权；</text>
+  <text x="708" y="911" class="note">等权平均会抹平结构差异；聚合依托自带注意力，不引入额外参数</text>
+
+  <!-- Row 3.4 -->
+  <rect x="64" y="932" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="960" text-anchor="middle" class="step-text" fill="#065f46">3.4 行为半径测量</text>
+  <rect x="264" y="932" width="424" height="34" class="formula-box"/>
+  <text x="282" y="960" class="formula">work = mean(hᵢ | code=t050101) ; dist = 1 − cos(d, work)</text>
+  <text x="708" y="950" class="note">工作中心取当天工作活动上下文向量均值，无工作者回退全局工作中心；</text>
+  <text x="708" y="967" class="note">锚点无法构造者记空值、融合时剔除——样本限定为当天有工作活动者</text>
+
+  <!-- Row 3.5 -->
+  <rect x="64" y="988" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="1016" text-anchor="middle" class="step-text" fill="#065f46">3.5 生活节奏测量</text>
+  <rect x="264" y="988" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1016" class="formula">actseq = Σᵢ₌₁..N−1 (1−cos(hᵢ₊₁,hᵢ)) / Σᵢ TUACTDURᵢ</text>
+  <text x="708" y="1006" class="note">相邻活动对的余弦距离之和除以全天总活动时长（分钟）；</text>
+  <text x="708" y="1023" class="note">相邻对全部计入（含工作节点），对任何一天均可计算</text>
+
+  <!-- 3.6 设计注释：时刻槽位置编码 与 自注意力机制 -->
+  <rect x="64" y="1044" width="524" height="110" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="80" y="1066" font-size="12.5" font-weight="bold" fill="#0f766e">注释 ① ｜ 可学习时刻槽位置编码（vs. 标准余弦位置编码）</text>
+  <text x="80" y="1086" font-size="11.5" fill="#475569">标准余弦位置编码仅编码“顺序”，不含钟点语义；一天 144 个 10 分钟槽</text>
+  <text x="80" y="1102" font-size="11.5" fill="#475569">本身单调递增，槽索引天然保留活动先后顺序——编码“几点做”的同时兼顾</text>
+  <text x="80" y="1118" font-size="11.5" fill="#475569">“先做后做”；位置信号由此携带钟点语义，模型可直接学习时段规律</text>
+  <text x="80" y="1134" font-size="11.5" fill="#475569">（夜间休息、白天工作等），<tspan font-weight="bold" fill="#0f766e">显著提升时间维度的可解释性</tspan>。</text>
+
+  <rect x="620" y="1044" width="524" height="110" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="636" y="1066" font-size="12.5" font-weight="bold" fill="#0f766e">注释 ② ｜ Transformer 自注意力机制的两大作用</text>
+  <text x="636" y="1086" font-size="11.5" fill="#475569">全局建模：全天全部活动纳入同一上下文窗口，自注意力使任一活动节点</text>
+  <text x="636" y="1102" font-size="11.5" fill="#475569">可与其他所有节点直接建立关联，捕捉全局活动模式与工作代码（t050101）的远程依赖；</text>
+  <text x="636" y="1118" font-size="11.5" fill="#475569">权重来源：自注意力输出即 3.3 中聚合权重 wᵢ 的依据——与序列均值贴合度高者权重占优；</text>
+  <text x="636" y="1134" font-size="11.5" fill="#475569">目标约束：MLM 迫使注意力聚焦<tspan font-weight="bold" fill="#0f766e">活动共现结构与钟点分布</tspan>，杜绝结局标签泄漏。</text>
+
+  <line x1="594" y1="1168" x2="594" y2="1190" class="flow-arrow"/>
+
+  <g transform="translate(0,120)">
+  <!-- ====================================================================== -->
+  <!-- 阶段 4：线性混合效应模型 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1074" width="1100" height="192" class="card"/>
+  <path d="M 44,1086 Q 44,1074 56,1074 L 1132,1074 Q 1144,1074 1144,1086 L 1144,1114 L 44,1114 Z" fill="url(#gradStage4)"/>
+  <text x="68" y="1100" class="stage-title">4. 线性混合效应模型（年份随机截距 + 跨层交互）</text>
+  <text x="1120" y="1099" text-anchor="end" class="stage-tag">日记嵌套于年份 · _c 总均值中心化 · _z 标准化</text>
+
+  <rect x="45" y="1114" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1131" class="col-title">设定步骤</text>
+  <text x="268" y="1131" class="col-title">模型方程</text>
+  <text x="708" y="1131" class="col-title">符号定义与处理策略</text>
+
+  <!-- Row 4.1 -->
+  <rect x="64" y="1150" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1178" text-anchor="middle" class="step-text" fill="#9f1239">4.1 模型方程</text>
+  <rect x="264" y="1150" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1164" class="formula-sm">Y<tspan dy="3" class="sub">ij</tspan><tspan dy="-3"> = γ</tspan><tspan dy="3" class="sub">00</tspan><tspan dy="-3"> + Σγ</tspan><tspan dy="3" class="sub">k</tspan><tspan dy="-3">·X</tspan><tspan dy="3" class="sub">ik,c</tspan><tspan dy="-3"> + γ</tspan><tspan dy="3" class="sub">01</tspan><tspan dy="-3">·Unemp</tspan><tspan dy="3" class="sub">z</tspan><tspan dy="-3"> + γ</tspan><tspan dy="3" class="sub">02</tspan><tspan dy="-3">·CPI</tspan><tspan dy="3" class="sub">z</tspan><tspan dy="-3"> + u</tspan><tspan dy="3" class="sub">0j</tspan><tspan dy="-3"> + r</tspan><tspan dy="3" class="sub">ij</tspan></text>
+  <text x="282" y="1179" class="formula-sm">　　　　 + Σγ<tspan dy="3" class="sub">m1</tspan><tspan dy="-3">·(Media</tspan><tspan dy="3" class="sub">m,c</tspan><tspan dy="-3">×Unemp</tspan><tspan dy="3" class="sub">z</tspan><tspan dy="-3">) + Σγ</tspan><tspan dy="3" class="sub">m2</tspan><tspan dy="-3">·(Media</tspan><tspan dy="3" class="sub">m,c</tspan><tspan dy="-3">×CPI</tspan><tspan dy="3" class="sub">z</tspan><tspan dy="-3">)</tspan></text>
+  <text x="708" y="1168" class="note">i 个体、j 年份；u₀ⱼ 为年份随机截距，rᵢⱼ 残差；失业率与 CPI 原始量纲大</text>
+  <text x="708" y="1185" class="note">且与年份随机截距近共线（曾致标准误不可估），z 标准化后条件显著改善</text>
+
+  <!-- Row 4.2 -->
+  <rect x="64" y="1206" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1234" text-anchor="middle" class="step-text" fill="#9f1239">4.2 中心化与变量层次</text>
+  <rect x="264" y="1206" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1234" class="formula-sm">L1: Media×5_c + Age/Edu/Inc/Sex/Emp_c ; L2: Unemp_z, CPI_z</text>
+  <text x="708" y="1224" class="note">个人层与媒介变量总均值中心化（_c）：主效应＝宏观变量处于样本均值</text>
+  <text x="708" y="1241" class="note">（平年）时的条件效应；年份层变量同时进入截距（γ₀₁,γ₀₂）与斜率方程（γₘ₁,γₘ₂）</text>
+
+  <line x1="594" y1="1266" x2="594" y2="1288" class="flow-arrow"/>
+  </g>
+
+  <g transform="translate(0,120)">
+  <!-- ====================================================================== -->
+  <!-- 阶段 5：实证结果 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1292" width="1100" height="278" class="card"/>
+  <path d="M 44,1304 Q 44,1292 56,1292 L 1132,1292 Q 1144,1292 1144,1304 L 1144,1332 L 44,1332 Z" fill="url(#gradStage5)"/>
+  <text x="68" y="1318" class="stage-title">5. 实证结果（三个结局模型 · 关键系数）</text>
+  <text x="1120" y="1317" text-anchor="end" class="stage-tag">b 为非标准化系数 · *** p&lt;0.001 · n.s. 不显著</text>
+
+  <rect x="45" y="1332" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1349" class="col-title">结局模型</text>
+  <text x="268" y="1349" class="col-title">关键系数估计</text>
+  <text x="708" y="1349" class="col-title">效应模式与跨层调节</text>
+
+  <!-- Row 5.1 -->
+  <rect x="64" y="1368" width="184" height="34" fill="#fff7ed" stroke="#fed7aa" class="step-badge"/>
+  <text x="156" y="1402" text-anchor="middle" class="step-text" fill="#9a3412">5.1 行为半径（N=156,647）</text>
+  <rect x="264" y="1376" width="424" height="42" class="formula-box"/>
+  <text x="282" y="1392" class="formula-sm">松茧：电视 .000425*** · 志愿电脑 .000646*** · 家务邮件 .000264***</text>
+  <text x="282" y="1409" class="formula-sm">休闲电脑 .000204*** · 广播 n.s. (p=.137)</text>
+  <text x="708" y="1384" class="note">教育/收入/女性显著扩大半径，年龄显著缩小；CPI 主效应 −.009255 (p=.008)：</text>
+  <text x="708" y="1400" class="note">高通胀年份全社会茧房收紧；失业率不显著（p=.403）；交互：志愿电脑×CPI (.000187,</text>
+  <text x="708" y="1416" class="note">p=.002)、休闲电视×CPI (p=.003) 显著为正——<tspan class="note-bold">高通胀年份媒介的松茧效应增强</tspan></text>
+
+  <!-- Row 5.2 -->
+  <rect x="64" y="1424" width="184" height="34" fill="#fff7ed" stroke="#fed7aa" class="step-badge"/>
+  <text x="156" y="1458" text-anchor="middle" class="step-text" fill="#9a3412">5.2 生活节奏（N=156,647）</text>
+  <rect x="264" y="1432" width="424" height="42" class="formula-box"/>
+  <text x="282" y="1448" class="formula-sm">加速：邮件 2.82e-5*** · 志愿电脑 9.87e-6*** · 广播 8.16e-6*** · 电脑 2.20e-6***</text>
+  <text x="282" y="1465" class="formula-sm">减速：休闲电视 −2.31e-6*** ; 教育/收入/女性/在职均显著为正</text>
+  <text x="708" y="1440" class="note">“工具型加速、娱乐型减速”：电脑/邮件类媒介加快节奏，电视显著减速；</text>
+  <text x="708" y="1456" class="note">跨层交互：电视×失业率 (3.24e-7***)、电视×CPI (4.89e-7***)、电脑×CPI (1.54e-6***)、</text>
+  <text x="708" y="1472" class="note">电脑×失业率 (1.12e-6***) 显著为正——<tspan class="note-bold">经济压力大的年份减速效应被削弱</tspan></text>
+
+  <!-- Row 5.3 -->
+  <rect x="64" y="1500" width="184" height="34" fill="#fff7ed" stroke="#fed7aa" class="step-badge"/>
+  <text x="156" y="1534" text-anchor="middle" class="step-text" fill="#9a3412">5.3 通常工时（N=123,123）</text>
+  <rect x="264" y="1508" width="424" height="42" class="formula-box"/>
+  <text x="282" y="1524" class="formula-sm">教育 .667*** · 收入 .182*** · 年龄 .101*** · 女性 −5.257***</text>
+  <text x="282" y="1541" class="formula-sm">电视 −.004965*** · 家务邮件 −.042*** · 志愿/休闲电脑亦负相关</text>
+  <text x="708" y="1516" class="note">教育、收入、年龄显著增加通常工时，女性显著更少；</text>
+  <text x="708" y="1532" class="note">看电视、家务邮件与两类电脑使用均与工时负相关——</text>
+  <text x="708" y="1548" class="note"><tspan class="note-bold">媒介使用总体挤占工作时间</tspan></text>
+
+  <line x1="594" y1="1570" x2="594" y2="1592" class="flow-arrow"/>
+  </g>
+
+  <g transform="translate(0,120)">
+  <!-- ====================================================================== -->
+  <!-- 阶段 6：结论与稳健性讨论 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1596" width="1100" height="192" class="card"/>
+  <path d="M 44,1608 Q 44,1596 56,1596 L 1132,1596 Q 1144,1596 1144,1608 L 1144,1636 L 44,1636 Z" fill="url(#gradStage6)"/>
+  <text x="68" y="1622" class="stage-title">6. 结论与稳健性讨论</text>
+  <text x="1120" y="1621" text-anchor="end" class="stage-tag">H1、H2、H4 支持 · H3、H5 部分支持</text>
+
+  <rect x="45" y="1636" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1653" class="col-title">结论 / 归因</text>
+  <text x="268" y="1653" class="col-title">核心命题</text>
+  <text x="708" y="1653" class="col-title">阐释</text>
+
+  <!-- Row 6.1 -->
+  <rect x="64" y="1672" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1700" text-anchor="middle" class="step-text" fill="#5b21b6">6.1 假设检验结论</text>
+  <rect x="264" y="1672" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1700" class="formula">H₁ ✓ · H₂ ✓ · H₄ ✓ ; H₃ △ · H₅ △ （部分支持）</text>
+  <text x="708" y="1690" class="note">“松茧”效应与“工具型加速、娱乐型减速”差异在 2003–2025 全样本稳健复现；</text>
+  <text x="708" y="1707" class="note">CPI 收紧主效应与“经济压力削弱休闲减速效应”的跨层调节获同号验证</text>
+
+  <!-- Row 6.2 -->
+  <rect x="64" y="1728" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1756" text-anchor="middle" class="step-text" fill="#5b21b6">6.2 与原论文偏差归因</text>
+  <rect x="264" y="1728" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1756" class="formula">媒介×CPI 反号 · 失业率 n.s. → 样本期扩展 + 口径差异</text>
+  <text x="708" y="1746" class="note">半径模型的媒介×CPI 交互与原论文反号、失业率主效应在两个结构结局中均不显著；</text>
+  <text x="708" y="1763" class="note">归因于样本期扩展（纳入 2021–2025 疫情后通胀异常期）与半径指标的嵌入口径差异</text>
+
+  </g>
+
+  <g>
+  <rect x="44" y="1990" width="1100" height="700" class="card"/>
+  <path d="M 44,2002 Q 44,1990 56,1990 L 1132,1990 Q 1144,1990 1144,2002 L 1144,2030 L 44,2030 Z" fill="url(#gradStage5)"/>
+  <text x="68" y="2016" class="stage-title">7. 分层回归三线表（三个结局模型 · 非标准化系数）</text>
+  <text x="1120" y="2015" text-anchor="end" class="stage-tag">b (SE) · *** p&lt;0.001 · ** p&lt;0.01</text>
+  <line x1="68" y1="2042" x2="1140" y2="2042" stroke="#334155" stroke-width="2.2"/>
+  <line x1="68" y1="2066" x2="1140" y2="2066" stroke="#94a3b8" stroke-width="1.1"/>
+  <line x1="68" y1="2625" x2="1140" y2="2625" stroke="#334155" stroke-width="2.2"/>
+  <text x="68" y="2059" font-size="12.5" font-weight="bold" fill="#0f172a">变量</text>
+  <text x="566" y="2059" text-anchor="end" font-size="12.5" font-weight="bold" fill="#0f172a">模型1：通常工时（N=123,123）</text>
+  <text x="848" y="2059" text-anchor="end" font-size="12.5" font-weight="bold" fill="#0f172a">模型2：行为半径（N=156,647）</text>
+  <text x="1130" y="2059" text-anchor="end" font-size="12.5" font-weight="bold" fill="#0f172a">模型3：生活节奏（N=156,647）</text>
+  <text x="68" y="2086" font-size="12" font-weight="bold" fill="#475569">个体层变量（Level-1）</text>
+  <text x="68" y="2107" font-size="12" fill="#0f172a">截距</text>
+  <text x="566" y="2107" text-anchor="end" font-size="11.5" fill="#0f172a">6.54×10²⁰ (1.24×10¹⁶)***</text>
+  <text x="848" y="2107" text-anchor="end" font-size="11.5" fill="#0f172a">-3.60×10⁻¹⁷ (3.62×10³) n.s.</text>
+  <text x="1130" y="2107" text-anchor="end" font-size="11.5" fill="#0f172a">-3.91×10⁻¹⁸ (82.700) n.s.</text>
+  <text x="68" y="2128" font-size="12" fill="#0f172a">年龄</text>
+  <text x="566" y="2128" text-anchor="end" font-size="11.5" fill="#0f172a">0.103 (2.57×10⁻³)***</text>
+  <text x="848" y="2128" text-anchor="end" font-size="11.5" fill="#0f172a">-2.74×10⁻⁴ (2.77×10⁻⁵)***</text>
+  <text x="1130" y="2128" text-anchor="end" font-size="11.5" fill="#0f172a">-1.13×10⁻⁶ (6.31×10⁻⁷) n.s.</text>
+  <text x="68" y="2149" font-size="12" fill="#0f172a">教育</text>
+  <text x="566" y="2149" text-anchor="end" font-size="11.5" fill="#0f172a">0.460 (1.38×10⁻²)***</text>
+  <text x="848" y="2149" text-anchor="end" font-size="11.5" fill="#0f172a">2.62×10⁻³ (1.60×10⁻⁴)***</text>
+  <text x="1130" y="2149" text-anchor="end" font-size="11.5" fill="#0f172a">8.49×10⁻⁵ (3.64×10⁻⁶)***</text>
+  <text x="68" y="2170" font-size="12" fill="#0f172a">收入</text>
+  <text x="566" y="2170" text-anchor="end" font-size="11.5" fill="#0f172a">0.336 (1.13×10⁻²)***</text>
+  <text x="848" y="2170" text-anchor="end" font-size="11.5" fill="#0f172a">1.69×10⁻³ (1.30×10⁻⁴)***</text>
+  <text x="1130" y="2170" text-anchor="end" font-size="11.5" fill="#0f172a">6.40×10⁻⁵ (2.97×10⁻⁶)***</text>
+  <text x="68" y="2191" font-size="12" fill="#0f172a">女性（女=1）</text>
+  <text x="566" y="2191" text-anchor="end" font-size="11.5" fill="#0f172a">-6.860 (6.67×10⁻²)***</text>
+  <text x="848" y="2191" text-anchor="end" font-size="11.5" fill="#0f172a">6.55×10⁻³ (8.13×10⁻⁴)***</text>
+  <text x="1130" y="2191" text-anchor="end" font-size="11.5" fill="#0f172a">2.03×10⁻⁴ (1.86×10⁻⁵)***</text>
+  <text x="68" y="2212" font-size="12" fill="#0f172a">在职</text>
+  <text x="566" y="2212" text-anchor="end" font-size="11.5" fill="#0f172a">-6.54×10²⁰ (1.24×10¹⁶)***</text>
+  <text x="848" y="2212" text-anchor="end" font-size="11.5" fill="#0f172a">-1.06×10⁻³ (1.04×10⁻³) n.s.</text>
+  <text x="1130" y="2212" text-anchor="end" font-size="11.5" fill="#0f172a">8.48×10⁻⁵ (2.38×10⁻⁵)***</text>
+  <text x="68" y="2233" font-size="12" fill="#0f172a">家务邮件</text>
+  <text x="566" y="2233" text-anchor="end" font-size="11.5" fill="#0f172a">-4.13×10⁻² (3.45×10⁻³)***</text>
+  <text x="848" y="2233" text-anchor="end" font-size="11.5" fill="#0f172a">2.64×10⁻⁴ (4.12×10⁻⁵)***</text>
+  <text x="1130" y="2233" text-anchor="end" font-size="11.5" fill="#0f172a">2.82×10⁻⁵ (9.40×10⁻⁷)***</text>
+  <text x="68" y="2254" font-size="12" fill="#0f172a">志愿电脑</text>
+  <text x="566" y="2254" text-anchor="end" font-size="11.5" fill="#0f172a">-2.81×10⁻² (4.17×10⁻³)***</text>
+  <text x="848" y="2254" text-anchor="end" font-size="11.5" fill="#0f172a">6.46×10⁻⁴ (5.06×10⁻⁵)***</text>
+  <text x="1130" y="2254" text-anchor="end" font-size="11.5" fill="#0f172a">9.87×10⁻⁶ (1.16×10⁻⁶)***</text>
+  <text x="68" y="2275" font-size="12" fill="#0f172a">休闲电视</text>
+  <text x="566" y="2275" text-anchor="end" font-size="11.5" fill="#0f172a">-5.20×10⁻³ (3.19×10⁻⁴)***</text>
+  <text x="848" y="2275" text-anchor="end" font-size="11.5" fill="#0f172a">4.25×10⁻⁴ (3.84×10⁻⁶)***</text>
+  <text x="1130" y="2275" text-anchor="end" font-size="11.5" fill="#0f172a">-2.31×10⁻⁶ (8.77×10⁻⁸)***</text>
+  <text x="68" y="2296" font-size="12" fill="#0f172a">休闲广播</text>
+  <text x="566" y="2296" text-anchor="end" font-size="11.5" fill="#0f172a">-2.07×10⁻² (4.53×10⁻³)***</text>
+  <text x="848" y="2296" text-anchor="end" font-size="11.5" fill="#0f172a">-7.85×10⁻⁵ (5.29×10⁻⁵) n.s.</text>
+  <text x="1130" y="2296" text-anchor="end" font-size="11.5" fill="#0f172a">8.16×10⁻⁶ (1.21×10⁻⁶)***</text>
+  <text x="68" y="2317" font-size="12" fill="#0f172a">休闲电脑</text>
+  <text x="566" y="2317" text-anchor="end" font-size="11.5" fill="#0f172a">-1.06×10⁻² (1.14×10⁻³)***</text>
+  <text x="848" y="2317" text-anchor="end" font-size="11.5" fill="#0f172a">2.04×10⁻⁴ (1.38×10⁻⁵)***</text>
+  <text x="1130" y="2317" text-anchor="end" font-size="11.5" fill="#0f172a">2.20×10⁻⁶ (3.14×10⁻⁷)***</text>
+  <text x="68" y="2338" font-size="12" font-weight="bold" fill="#475569">年份层变量（Level-2）</text>
+  <text x="68" y="2359" font-size="12" fill="#0f172a">失业率</text>
+  <text x="566" y="2359" text-anchor="end" font-size="11.5" fill="#0f172a">-4.09×10³ (4.140)***</text>
+  <text x="848" y="2359" text-anchor="end" font-size="11.5" fill="#94a3b8">—</text>
+  <text x="1130" y="2359" text-anchor="end" font-size="11.5" fill="#94a3b8">—</text>
+  <text x="68" y="2380" font-size="12" fill="#0f172a">CPI</text>
+  <text x="566" y="2380" text-anchor="end" font-size="11.5" fill="#0f172a">-628.000 (0.198)***</text>
+  <text x="848" y="2380" text-anchor="end" font-size="11.5" fill="#0f172a">1.59×10⁻¹⁵ (88.800) n.s.</text>
+  <text x="1130" y="2380" text-anchor="end" font-size="11.5" fill="#0f172a">1.58×10⁻¹⁶ (2.030) n.s.</text>
+  <text x="68" y="2401" font-size="12" font-weight="bold" fill="#475569">跨层交互项（媒介 × 宏观变量）</text>
+  <text x="68" y="2422" font-size="12" fill="#0f172a">家务邮件 × 失业率</text>
+  <text x="566" y="2422" text-anchor="end" font-size="11.5" fill="#0f172a">4.44×10⁻⁴ (2.08×10⁻³) n.s.</text>
+  <text x="848" y="2422" text-anchor="end" font-size="11.5" fill="#0f172a">4.05×10⁻⁶ (2.52×10⁻⁵) n.s.</text>
+  <text x="1130" y="2422" text-anchor="end" font-size="11.5" fill="#0f172a">6.30×10⁻⁷ (5.74×10⁻⁷) n.s.</text>
+  <text x="68" y="2443" font-size="12" fill="#0f172a">志愿电脑 × 失业率</text>
+  <text x="566" y="2443" text-anchor="end" font-size="11.5" fill="#0f172a">6.17×10⁻⁴ (2.76×10⁻³) n.s.</text>
+  <text x="848" y="2443" text-anchor="end" font-size="11.5" fill="#0f172a">2.87×10⁻⁵ (3.39×10⁻⁵) n.s.</text>
+  <text x="1130" y="2443" text-anchor="end" font-size="11.5" fill="#0f172a">9.94×10⁻⁷ (7.73×10⁻⁷) n.s.</text>
+  <text x="68" y="2464" font-size="12" fill="#0f172a">休闲电视 × 失业率</text>
+  <text x="566" y="2464" text-anchor="end" font-size="11.5" fill="#0f172a">2.12×10⁻⁴ (2.04×10⁻⁴) n.s.</text>
+  <text x="848" y="2464" text-anchor="end" font-size="11.5" fill="#0f172a">2.10×10⁻⁶ (2.47×10⁻⁶) n.s.</text>
+  <text x="1130" y="2464" text-anchor="end" font-size="11.5" fill="#0f172a">1.95×10⁻⁷ (5.64×10⁻⁸)***</text>
+  <text x="68" y="2485" font-size="12" fill="#0f172a">休闲广播 × 失业率</text>
+  <text x="566" y="2485" text-anchor="end" font-size="11.5" fill="#0f172a">-1.22×10⁻³ (3.09×10⁻³) n.s.</text>
+  <text x="848" y="2485" text-anchor="end" font-size="11.5" fill="#0f172a">-6.23×10⁻⁵ (3.43×10⁻⁵) n.s.</text>
+  <text x="1130" y="2485" text-anchor="end" font-size="11.5" fill="#0f172a">-4.29×10⁻⁷ (7.83×10⁻⁷) n.s.</text>
+  <text x="68" y="2506" font-size="12" fill="#0f172a">休闲电脑 × 失业率</text>
+  <text x="566" y="2506" text-anchor="end" font-size="11.5" fill="#0f172a">-1.26×10⁻³ (7.36×10⁻⁴) n.s.</text>
+  <text x="848" y="2506" text-anchor="end" font-size="11.5" fill="#0f172a">1.03×10⁻⁵ (8.74×10⁻⁶) n.s.</text>
+  <text x="1130" y="2506" text-anchor="end" font-size="11.5" fill="#0f172a">6.73×10⁻⁷ (2.00×10⁻⁷)***</text>
+  <text x="68" y="2527" font-size="12" fill="#0f172a">家务邮件 × CPI</text>
+  <text x="566" y="2527" text-anchor="end" font-size="11.5" fill="#0f172a">-3.40×10⁻⁴ (1.06×10⁻⁴)**</text>
+  <text x="848" y="2527" text-anchor="end" font-size="11.5" fill="#0f172a">8.15×10⁻⁷ (1.24×10⁻⁶) n.s.</text>
+  <text x="1130" y="2527" text-anchor="end" font-size="11.5" fill="#0f172a">5.36×10⁻⁸ (2.83×10⁻⁸) n.s.</text>
+  <text x="68" y="2548" font-size="12" fill="#0f172a">志愿电脑 × CPI</text>
+  <text x="566" y="2548" text-anchor="end" font-size="11.5" fill="#0f172a">-5.27×10⁻⁵ (1.44×10⁻⁴) n.s.</text>
+  <text x="848" y="2548" text-anchor="end" font-size="11.5" fill="#0f172a">5.20×10⁻⁶ (1.71×10⁻⁶)**</text>
+  <text x="1130" y="2548" text-anchor="end" font-size="11.5" fill="#0f172a">-2.54×10⁻⁹ (3.91×10⁻⁸) n.s.</text>
+  <text x="68" y="2569" font-size="12" fill="#0f172a">休闲电视 × CPI</text>
+  <text x="566" y="2569" text-anchor="end" font-size="11.5" fill="#0f172a">-4.58×10⁻⁵ (9.56×10⁻⁶)***</text>
+  <text x="848" y="2569" text-anchor="end" font-size="11.5" fill="#0f172a">3.44×10⁻⁷ (1.16×10⁻⁷)**</text>
+  <text x="1130" y="2569" text-anchor="end" font-size="11.5" fill="#0f172a">1.37×10⁻⁸ (2.64×10⁻⁹)***</text>
+  <text x="68" y="2590" font-size="12" fill="#0f172a">休闲广播 × CPI</text>
+  <text x="566" y="2590" text-anchor="end" font-size="11.5" fill="#0f172a">-9.67×10⁻⁵ (1.32×10⁻⁴) n.s.</text>
+  <text x="848" y="2590" text-anchor="end" font-size="11.5" fill="#0f172a">1.40×10⁻⁶ (1.60×10⁻⁶) n.s.</text>
+  <text x="1130" y="2590" text-anchor="end" font-size="11.5" fill="#0f172a">-1.74×10⁻⁸ (3.65×10⁻⁸) n.s.</text>
+  <text x="68" y="2611" font-size="12" fill="#0f172a">休闲电脑 × CPI</text>
+  <text x="566" y="2611" text-anchor="end" font-size="11.5" fill="#0f172a">-8.80×10⁻⁵ (3.20×10⁻⁵)**</text>
+  <text x="848" y="2611" text-anchor="end" font-size="11.5" fill="#0f172a">4.36×10⁻⁷ (4.25×10⁻⁷) n.s.</text>
+  <text x="1130" y="2611" text-anchor="end" font-size="11.5" fill="#0f172a">4.30×10⁻⁸ (9.71×10⁻⁹)***</text>
+  <text x="68" y="2647" font-size="11.5" fill="#64748b">注：b 为非标准化系数，括号内为标准误；*** p&lt;0.001，** p&lt;0.01，n.s. 不显著；个人层与媒介变量总均值中心化（_c）。</text>
+  <text x="68" y="2665" font-size="11.5" fill="#64748b">— 表示该单元格系数/标准误不可估或未进入模型；数据来源：mlm_results_2003_2025 - 副本.csv（statsmodels MixedLM 输出）。</text>
+  </g>
+
+  <g transform="translate(0,934)">
+  <text x="600" y="1816" text-anchor="middle" class="footer">建模路线：核心假设（H1–H4）→ ATUS 四表清洗融合（16 列，N=156,647）→ Transformer 活动嵌入（时刻槽位置编码 + MLM）→ 行为半径 / 生活节奏测量 → 年份随机截距混合效应模型（跨层交互）→ 三结局检验与稳健性归因</text>
+  </g>
+</svg>

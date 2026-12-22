@@ -1,0 +1,26 @@
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Unsloth 自动生成的编译缓存
+unsloth_compiled_cache/
+
+# 模型权重与训练中间产物（体积大 / 可由训练重新生成）
+*.safetensors
+*.bin
+optimizer.pt
+rng_state.pth
+scheduler.pt
+checkpoint-*/
+output_checkpoint/
+output_lora_adapter/
+lora_dpo_adapter/
+ref/
+
+# 基座/合并模型目录（本机路径，不入库）
+*.pt

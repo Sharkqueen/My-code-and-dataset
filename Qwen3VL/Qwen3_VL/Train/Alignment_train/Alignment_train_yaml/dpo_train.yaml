@@ -1,0 +1,307 @@
+# =============================================================================
+# Unsloth 多模态 DPO 对齐训练配置文件
+# -----------------------------------------------------------------------------
+# 说明:
+#   1. 本文件由 dpo_train.py 通过 yaml.safe_load 读取，字段名必须与脚本一致。
+#   2. 脚本读取的顶层段名为: env / model / lora / dataset / inference / training
+#      （注意是 dataset，不是 data，改错会导致 KeyError）。
+#   3. YAML 对缩进敏感：统一使用 2 个空格，禁止使用 Tab。
+#   4. 字符串中含 ": "（冒号+空格）或 "#" 时必须加引号，否则会被误解析。
+#   5. null 表示"不设置/使用默认"，与字符串 "null" 不同。
+#   6. Windows 路径建议用单引号包裹，避免反斜杠被转义。
+# =============================================================================
+
+
+# =============================================================================
+# env: 运行环境变量
+# -----------------------------------------------------------------------------
+# 这些变量会在加载模型之前注入到 os.environ，用于控制 GPU 可见性、
+# HuggingFace 缓存位置、以及访问 gated 模型（如 Llama 系列）所需的 Token。
+# =============================================================================
+env:
+  # 指定使用的 GPU 编号。多卡用逗号分隔，如 "0,1"。
+  # 设为 null 表示不修改，沿用当前 shell 的 CUDA_VISIBLE_DEVICES。
+  # 注意：必须加引号，否则 YAML 会把 0 解析为整数。
+  cuda_visible_devices: "0"
+
+  # HuggingFace 缓存根目录。模型权重、数据集等都会缓存在此。
+  # 设为 null 表示使用默认路径（通常是 ~/.cache/huggingface）。
+  # 示例: "/data/hf_cache"
+  hf_home: null
+
+  # 单独指定 Hub（模型/数据集下载）缓存目录。
+  # 设为 null 表示继承 HF_HOME 下的 hub 子目录。
+  hf_hub_cache: null
+
+  # 访问 gated 模型（需在 HF 网站申请权限）的访问令牌。
+  # 设为 null 表示使用环境变量 HF_TOKEN 或已登录的 token。
+  # 安全提示: 不要把真实 token 提交到版本库，建议用环境变量注入。
+  hf_token: null
+
+
+# =============================================================================
+# model: 基座多模态模型加载参数
+# -----------------------------------------------------------------------------
+# 对应 FastVisionModel.from_pretrained 的入参。
+# 模型必须是 Unsloth 支持视觉微调的多模态模型，例如:
+#   - unsloth/Qwen2.5-VL-7B-Instruct-bnb-4bit
+#   - unsloth/Llama-3.2-11B-Vision-Instruct-bnb-4bit
+#   - unsloth/gemma-3-4b-it 等
+# =============================================================================
+model:
+  # 模型标识（HuggingFace repo id 或本地路径）。
+  # 带 -bnb-4bit 后缀的是 Unsloth 预量化的 4bit 版本，加载更快、显存更省。
+  # 本例指向 SFT  阶段产出的 SFT_LoRA + Base的merge模型，DPO 将在此基础上继续训练。
+  name: 'D:\ANACONDA\VLMmodels\Qwen3-VL-8B-Instruct-sft-lora'
+
+  # 模型最大序列长度（含图像 token + 文本 token）。
+  # 多模态场景下图像会占用较多 token，建议不小于 2048。
+  # 显存不足时可调小，但过小会截断 prompt 或回答。
+  max_seq_length: 4096
+
+  # 是否以 4bit 量化加载基座模型。
+  # true: 显存占用低（7B 模型约 5-6GB），推荐。
+  # false: 全精度加载，显存需求高，仅在有充足显存时使用。
+  load_in_4bit: true
+
+  # 权重加载的 dtype。
+  # null: 自动选择（有 bf16 支持时用 bfloat16，否则 float16）。
+  # 可选值: null / "float16" / "bfloat16" / "float32"
+  # 注意: 与 load_in_4bit=true 同时使用时，dtype 主要影响计算精度。
+  dtype: null
+
+  # 是否允许加载模型仓库中的自定义代码（remote code）。
+  # 部分多模态模型（如 Qwen2.5-VL）需要设为 true 才能正确加载 processor 和模型。
+  trust_remote_code: true
+
+  # 注意力实现方式。
+  # null: 使用 transformers 默认实现。
+  # "flash_attention_2": 使用 FlashAttention-2，速度快、显存省，需安装 flash-attn。
+  # "sdpa": 使用 PyTorch 内置的 SDPA，兼容性好。
+  attn_implementation: null
+
+  # 梯度检查点策略，用于以时间换显存。
+  # "unsloth": 使用 Unsloth 优化的检查点（推荐，速度更快）。
+  # true: 使用标准梯度检查点。
+  # false: 关闭，显存占用更高但速度最快。
+  gradient_checkpointing: "unsloth"
+
+
+# =============================================================================
+# lora: LoRA 适配器参数
+# -----------------------------------------------------------------------------
+# 对应 FastVisionModel.get_peft_model 的入参。
+# DPO 训练只更新 LoRA 参数，基座模型冻结，显存占用远低于全参微调。
+# =============================================================================
+lora:
+  # LoRA 秩（rank）。越大表达能力越强，但参数量和显存也越大。
+  # 常用取值: 8 / 16 / 32 / 64 / 128。多模态对齐推荐 16~64。
+  r: 32
+
+  # LoRA 缩放系数。通常设为 r 的 2 倍（如 r=32 时 alpha=64）。
+  # 实际缩放为 alpha / r，影响 LoRA 更新的幅度。
+  alpha: 64
+
+  # LoRA 层的 dropout 概率，用于防止过拟合。
+  # 小数据集（<1k 样本）可设 0.05~0.1；大数据集可设 0.0。
+  dropout: 0.05
+
+  # 偏置项训练策略。
+  # "none": 不训练任何 bias（推荐，最省显存）。
+  # "all": 训练所有 bias。
+  # "lora_only": 只训练 LoRA 层相关的 bias。
+  bias: "none"
+
+  # 是否对视觉编码器挂载 LoRA。
+  # true: 视觉层也参与 DPO 更新（显存占用更高）。
+  # 若 DPO 训练中出现视觉字段传递相关的 collator 报错，可先设为 false 只调语言层。
+  finetune_vision_layers: true
+
+  # 是否对语言模型层挂载 LoRA（通常必须为 true）。
+  finetune_language_layers: true
+
+  # 是否对注意力模块（q/k/v/o_proj）挂载 LoRA。
+  finetune_attention_modules: true
+
+  # 是否对 MLP 模块（gate/up/down_proj）挂载 LoRA。
+  finetune_mlp_modules: true
+
+  # LoRA 初始化的随机种子，保证可复现。
+  seed: 3407
+
+  # 是否使用 rsLoRA（Rank-Stabilized LoRA）。
+  # 大 rank（≥64）时可开启以稳定训练；小 rank 一般 false。
+  use_rslora: false
+
+  # LoftQ 量化初始化配置。
+  # null: 不使用 LoftQ。
+  # 仅在全精度微调且希望降低量化误差时配置。
+  loftq_config: null
+
+
+# =============================================================================
+# dataset: 三元对构建与加载参数
+# -----------------------------------------------------------------------------
+# ⚠️ 顶层段名必须是 dataset（脚本读取 cfg["dataset"]），写成 data 会 KeyError。
+#
+# 脚本流程：
+#   1. 读取 inference_manifest 中的样本，逐条推理；
+#   2. 根据预测与正确答案是否匹配，自动构建 {prompt, chosen, rejected} 三元对；
+#   3. 写入 triplet_output（JSONL），再交给 DPOTrainer 加载。
+# =============================================================================
+dataset:
+  # 推理输入清单（JSON 数组）。每条需包含三个字段：
+  #   image_path:     图片本地路径
+  #   question:       发给模型的用户问题
+  #   correct_answer: 标准答案（用于判定与构造 chosen）
+  # 可选字段 rejected_fallback: 当模型预测命中时使用的被拒回答（默认"我不确定。"）
+  inference_manifest: 'F:\Python-Project\Qwen3_VL\Dataset\dataset_prepared\dpo_train\offline_dpo_data.jsonl'
+
+  # 三元对输出路径（JSONL，每行一个 {prompt, chosen, rejected}）。
+  # 目录不存在时脚本会自动创建。
+  triplet_output: 'F:\Python-Project\Qwen3_VL\Dataset\dataset_prepared\dpo_train\offline_dpo_data.jsonl'   #训练加载的三元对数据
+
+  # 数据集加载格式，传给 load_dataset 的第一个参数。
+  # 因为 triplet_output 是 JSONL，这里用 "json"（datasets 会用 json 加载器逐行解析）。
+  # 可选值: "json" / "parquet" / "csv"
+  format: "json"
+
+  # 是否复用已存在的三元对文件，跳过推理步骤。
+  # true:  直接读取 triplet_output 进行训练（调试训练参数时用，省去推理时间）。
+  # false: 重新执行推理并覆盖 triplet_output。
+  reuse_triplets: true
+
+  # 系统提示词。会同时用于推理阶段和三元对的 prompt 构造。
+  # 空字符串表示不使用 system 角色消息。
+  system_prompt: ""
+
+  # 最多使用的推理样本数。
+  # null: 使用 inference_manifest 中的全部样本。
+  # 整数: 只取前 N 条，便于小规模快速验证流程。
+  max_samples: null
+
+  # 可选：验证集三元对文件（格式与 triplet_output 相同）。
+  # null: 不做验证，只训练。
+  # 填写路径后，脚本会加载并传给 DPOTrainer 的 eval_dataset。
+  eval_file: null
+
+
+# =============================================================================
+# inference: 批量推理参数
+# -----------------------------------------------------------------------------
+# 仅用于第 2 步"构建三元对"时的生成配置，不影响 DPO 训练本身。
+# =============================================================================
+inference:
+  # 单条样本生成的最大新 token 数。
+  # 太小会截断正确答案，太大浪费推理时间。按任务回答长度调整，常用 128~512。
+  max_new_tokens: 256
+
+
+# =============================================================================
+# training: DPO 训练参数
+# -----------------------------------------------------------------------------
+# 对应 DPOConfig 的构造参数，控制训练过程、优化器、日志、checkpoint 等。
+# =============================================================================
+training:
+  # 训练中间产物（checkpoint、日志）的输出目录。
+  output_dir: "./dpo_output"
+
+  # 单卡 batch size。
+  # 多模态 DPO 显存占用较大，通常设为 1，通过梯度累积达到等效 batch。
+  per_device_train_batch_size: 1
+
+  # 梯度累积步数。
+  # 等效 batch size = per_device_train_batch_size × gradient_accumulation_steps × GPU 数。
+  # 例如 1 × 8 × 1 = 8。
+  gradient_accumulation_steps: 8
+
+  # 训练轮数。小数据集（几百条）建议 3~5 轮；大数据集 1~3 轮即可。
+  num_train_epochs: 3
+
+  # 学习率。DPO 通常比 SFT 更小，推荐 5e-7 ~ 5e-6。
+  # 过大会导致偏好崩塌，过小则收敛慢。
+  # 注意: YAML 中写成 5.0e-6 可被解析为浮点数；脚本内也会再做 float() 转换。
+  learning_rate: 5.0e-6
+
+  # 学习率调度器类型。
+  # 常用: "linear" / "cosine" / "constant" / "constant_with_warmup"
+  lr_scheduler_type: "cosine"
+
+  # warmup 步数占总步数的比例。0.1 表示前 10% 步数线性升温。
+  warmup_ratio: 0.1
+
+  # 权重衰减（L2 正则），防止过拟合。
+  weight_decay: 0.0
+
+  # 梯度裁剪阈值，防止梯度爆炸。常用 1.0。
+  max_grad_norm: 1.0
+
+  # 每隔多少步打印一次训练日志。
+  # 调试阶段可设 1 观察 loss / rewards / margins；正式训练可调大减少日志量。
+  logging_steps: 1
+
+  # 每隔多少步保存一次 checkpoint。
+  save_steps: 10
+
+  # 最多保留的 checkpoint 数量。
+  # null: 不限制（注意磁盘占用）。
+  # 整数: 只保留最近 N 个，旧的自动删除。
+  save_total_limit: null
+
+  # 优化器类型。
+  # "adamw_8bit": 8bit AdamW，显存占用低，推荐。
+  # "adamw_torch": 标准 AdamW，精度更高但更占显存。
+  # "paged_adamw_8bit": 分页版 8bit AdamW，显存极紧张时使用。
+  optim: "adamw_8bit"
+
+  # 全局随机种子，保证训练可复现。
+  seed: 42
+
+  # DPO 温度参数 β，控制模型偏离参考模型的程度。
+  # 越大: 越保守，接近参考模型。
+  # 越小: 越激进，更贴合偏好数据，但可能过拟合。
+  # 常用 0.1 ~ 0.5。
+  beta: 0.1
+
+  # prompt（含图像 token + 指令文本）的最大长度。
+  # 超过会被截断。多模态场景需为图像 token 留足空间，建议与 max_seq_length 协调。
+  max_prompt_length: 4096
+
+  # 整条序列（prompt + 回答）的最大长度。
+  # 必须 >= max_prompt_length，且需给回答留出空间。
+  max_length: 4096
+
+  # 是否启用梯度检查点（以时间换显存）。
+  # true: 显存占用显著降低，速度略慢（推荐）。
+  # false: 显存占用高，速度最快。
+  # 注意: 脚本在模型加载时还会用 model.gradient_checkpointing 控制一次，两处保持一致即可。
+  gradient_checkpointing: true
+
+  # 是否删除数据集中未被模型使用的列。
+  # ⚠️ 多模态训练必须为 false，否则图像相关列会被删除，collator 拿不到视觉输入。
+  remove_unused_columns: false
+
+  # DataLoader 是否使用 pinned memory。
+  # ⚠️ 多模态自定义 collator 下建议设为 false，避免自定义 batch 结构出错。
+  dataloader_pin_memory: false
+
+  # 训练日志上报目标。
+  # "none": 不上报（默认）。
+  # "wandb": 上报到 Weights & Biases（需先 wandb login）。
+  # "tensorboard": 上报到 TensorBoard（日志在 output_dir/runs 下）。
+  # 也可写成列表，如 ["wandb", "tensorboard"]。
+  # 脚本直接把该值传给 DPOConfig.report_to，字符串与列表均可。
+  report_to: "none"
+
+  # 是否启用 bf16 混合精度（Ampere 及更新架构，如 A100/H100/4090）。
+  # true: 推荐。与下面的 fp16 互斥，二者只能有一个为 true。
+  bf16: true
+
+  # 是否启用 fp16 混合精度（老卡如 V100 适用）。
+  # 使用 fp16 时请把 bf16 设为 false。
+  fp16: false
+
+  # LoRA 适配器最终保存目录。
+  # null: 默认为 {output_dir}/lora_adapter。
+  # 也可填写绝对路径，脚本会用 model.save_pretrained 保存到该目录。
+  save_adapter_dir: './dpo_output/lora_dpo_adapter'

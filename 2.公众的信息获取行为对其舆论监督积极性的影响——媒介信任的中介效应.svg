@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <linearGradient id="gradStage1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gradStage2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="gradStage3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gradStage4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="gradStage5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .main-title { font-size: 23px; font-weight: bold; fill: #0f172a; }
+      .sub-title { font-size: 13px; fill: #64748b; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; filter: url(#cardShadow); }
+      .col-header { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .col-title { font-size: 12px; font-weight: bold; fill: #475569; }
+      .stage-title { font-size: 15.5px; font-weight: bold; fill: #ffffff; }
+      .stage-tag { font-size: 11.5px; fill: #e2e8f0; }
+      .step-badge { rx: 6; stroke-width: 1; }
+      .step-text { font-size: 13px; font-weight: bold; }
+      .formula-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .formula { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 14.5px; fill: #0f172a; }
+      .formula-sm { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 13.5px; fill: #0f172a; }
+      .note { font-size: 12.2px; fill: #475569; }
+      .note-bold { font-weight: bold; fill: #1e293b; }
+      .flow-arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .panel-dash { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 6 4; rx: 10; }
+      .panel-title { font-size: 11.5px; font-weight: bold; fill: #065f46; }
+      .var-box { fill: #ecfdf5; stroke: #0d9488; stroke-width: 1.4; rx: 8; }
+      .var-text { font-size: 12px; font-weight: bold; fill: #065f46; }
+      .path-label { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 13px; font-weight: bold; font-style: italic; fill: #0f172a; }
+      .path-line { stroke: #0d9488; stroke-width: 1.8; fill: none; marker-end: url(#arrowTeal); }
+      .footer { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1700" class="bg"/>
+
+  <text x="600" y="40" text-anchor="middle" class="main-title">信息获取行为对舆论监督积极性的影响——媒介信任中介效应建模流程（公式推演）</text>
+  <text x="600" y="64" text-anchor="middle" class="sub-title">1. 假设与数据  →  2. 变量设定与测量  →  3. 双组并行中介模型（Mplus）  →  4. 实证结果（遮掩 / 完全中介）  →  5. 假设检验与政策含义</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 1：假设与数据 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="84" width="1100" height="248" class="card"/>
+  <path d="M 44,96 Q 44,84 56,84 L 1132,84 Q 1144,84 1144,96 L 1144,124 L 44,124 Z" fill="url(#gradStage1)"/>
+  <text x="68" y="110" class="stage-title">1. 研究假设与数据来源</text>
+  <text x="1120" y="109" text-anchor="end" class="stage-tag">H1–H8 假设体系 · 网民社会意识调查（2017）</text>
+
+  <rect x="45" y="124" width="1098" height="26" class="col-header"/>
+  <text x="68" y="141" class="col-title">设定步骤</text>
+  <text x="268" y="141" class="col-title">假设表述与数据结构</text>
+  <text x="708" y="141" class="col-title">符号定义与说明</text>
+
+  <!-- Row 1.1 -->
+  <rect x="64" y="160" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="188" text-anchor="middle" class="step-text" fill="#1e40af">1.1 研究假设体系</text>
+  <rect x="264" y="160" width="424" height="34" class="formula-box"/>
+  <text x="282" y="188" class="formula">H₁–H₈ : X→Y · X→M · M→Y · X→M→Y</text>
+  <text x="708" y="178" class="note"><tspan class="note-bold">H1/H2</tspan>：传统/新媒体信息获取影响监督积极性；<tspan class="note-bold">H3/H4</tspan>：分别影响权威/</text>
+  <text x="708" y="195" class="note">非权威媒介信任；<tspan class="note-bold">H5/H6</tspan>：媒介信任影响监督积极性；<tspan class="note-bold">H7/H8</tspan>：中介作用</text>
+
+  <!-- Row 1.2 -->
+  <rect x="64" y="216" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="244" text-anchor="middle" class="step-text" fill="#1e40af">1.2 数据来源</text>
+  <rect x="264" y="216" width="424" height="34" class="formula-box"/>
+  <text x="282" y="244" class="formula">网民社会意识调查（2017 年版）: 有效 N = 2,379</text>
+  <text x="708" y="234" class="note">马得勇主持的全国网民调查，回收有效样本 2,379 份；</text>
+  <text x="708" y="251" class="note">因变量、自变量、中介变量的测量题项均取自该调查</text>
+
+  <!-- Row 1.3 -->
+  <rect x="64" y="272" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="300" text-anchor="middle" class="step-text" fill="#1e40af">1.3 分析工具与策略</text>
+  <rect x="264" y="272" width="424" height="34" class="formula-box"/>
+  <text x="282" y="300" class="formula">Mplus 7.4 · 双组并行路径中介模型</text>
+  <text x="708" y="290" class="note">传统媒体组与新媒体组并行估计中介路径；</text>
+  <text x="708" y="307" class="note">中介效应采用 Bootstrap 非参数法检验（详见阶段 3）</text>
+
+  <line x1="594" y1="332" x2="594" y2="354" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 2：变量设定与测量 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="358" width="1100" height="344" class="card"/>
+  <path d="M 44,370 Q 44,358 56,358 L 1132,358 Q 1144,358 1144,370 L 1144,398 L 44,398 Z" fill="url(#gradStage2)"/>
+  <text x="68" y="384" class="stage-title">2. 变量设定与测量（信效度检验）</text>
+  <text x="1120" y="383" text-anchor="end" class="stage-tag">因变量 · 自变量 · 中介变量 · 控制变量</text>
+
+  <rect x="45" y="398" width="1098" height="26" class="col-header"/>
+  <text x="68" y="415" class="col-title">变量类型</text>
+  <text x="268" y="415" class="col-title">测量与计算方式</text>
+  <text x="708" y="415" class="col-title">符号定义与信效度说明</text>
+
+  <!-- Row 2.1 -->
+  <rect x="64" y="434" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="462" text-anchor="middle" class="step-text" fill="#3730a3">2.1 因变量：监督积极性</text>
+  <rect x="264" y="434" width="424" height="34" class="formula-box"/>
+  <text x="282" y="462" class="formula">Y = w₁x₁ + w₂x₂ + w₃x₃ + w₄x₄ （单因子得分）</text>
+  <text x="708" y="450" class="note">题项：网上发帖回帖、撰文投稿、微博微信发言、社群讨论（1=从不，4=经常）；经主成分</text>
+  <text x="708" y="467" class="note">分析（最大方差旋转）提取单因子：特征值 2.539，累计方差贡献率 63.47%，载荷 0.729–0.831；</text>
+  <text x="708" y="484" class="note">KMO=0.794，Bartlett 球形检验 p&lt;0.001，Cronbach's α=0.808，<tspan class="note-bold">信效度达标</tspan></text>
+
+  <!-- Row 2.2 -->
+  <rect x="64" y="500" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="528" text-anchor="middle" class="step-text" fill="#3730a3">2.2 自变量：信息获取指数</text>
+  <rect x="264" y="500" width="424" height="34" class="formula-box"/>
+  <text x="282" y="528" class="formula">T_传 = Σₖ Xₖ ∈ [0,4] ;  T_新 = Σₖ Xₖ ∈ [0,4]</text>
+  <text x="708" y="516" class="note">各渠道二分赋值（0/1）后加总为信息获取指数；</text>
+  <text x="708" y="533" class="note">传统：电视/报纸/广播/专业杂志；新媒体：门户/自媒体/社交圈/专业论坛</text>
+
+  <!-- Row 2.3 -->
+  <rect x="64" y="566" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="594" text-anchor="middle" class="step-text" fill="#3730a3">2.3 中介变量：媒介信任</text>
+  <rect x="264" y="566" width="424" height="34" class="formula-box"/>
+  <text x="282" y="594" class="formula">M₁ 权威媒介信任 ｜ M₂ 非权威媒介信任（5 级李克特）</text>
+  <text x="708" y="582" class="note"><tspan class="note-bold">M₁</tspan>：央视、新华社、人民日报等官方渠道的突发信息可信度；</text>
+  <text x="708" y="599" class="note"><tspan class="note-bold">M₂</tspan>：网络名人、专家自媒体等非官方渠道可信度</text>
+
+  <!-- Row 2.4 -->
+  <rect x="64" y="632" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="660" text-anchor="middle" class="step-text" fill="#3730a3">2.4 控制变量</text>
+  <rect x="264" y="632" width="424" height="34" class="formula-box"/>
+  <text x="282" y="660" class="formula">Person = ( 性别 , 年龄 , 收入 )</text>
+  <text x="708" y="648" class="note">性别、年龄、收入作为协变量纳入两组模型，</text>
+  <text x="708" y="665" class="note">排除人口学特征的混淆效应</text>
+
+  <line x1="594" y1="702" x2="594" y2="724" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 3：模型设定（双组并行中介模型 + 路径图） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="728" width="1100" height="322" class="card"/>
+  <path d="M 44,740 Q 44,728 56,728 L 1132,728 Q 1144,728 1144,740 L 1144,768 L 44,768 Z" fill="url(#gradStage3)"/>
+  <text x="68" y="756" class="stage-title">3. 模型设定（Mplus 7.4 · 双组并行中介模型）</text>
+  <text x="1120" y="755" text-anchor="end" class="stage-tag">总效应 c = c′ + ab</text>
+
+  <rect x="45" y="768" width="1098" height="26" class="col-header"/>
+  <text x="68" y="785" class="col-title">设定步骤</text>
+  <text x="268" y="785" class="col-title">中介模型方程</text>
+  <text x="708" y="785" class="col-title">符号定义与检验方法</text>
+
+  <!-- Row 3.1 -->
+  <rect x="64" y="804" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="832" text-anchor="middle" class="step-text" fill="#065f46">3.1 并行中介方程组</text>
+  <rect x="264" y="804" width="424" height="34" class="formula-box"/>
+  <text x="282" y="832" class="formula">M = i_M + a·X + ε_M ;  Y = i_Y + c′·X + b·M + ε_Y</text>
+  <text x="708" y="822" class="note"><tspan class="note-bold">X</tspan> 信息获取行为，<tspan class="note-bold">M</tspan> 媒介信任，<tspan class="note-bold">Y</tspan> 舆论监督积极性；</text>
+  <text x="708" y="839" class="note"><tspan class="note-bold">a、b</tspan> 中介路径系数，<tspan class="note-bold">c′</tspan> 直接效应，总效应 <tspan class="note-bold">c = c′ + ab</tspan></text>
+
+  <!-- Row 3.2 -->
+  <rect x="64" y="860" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="888" text-anchor="middle" class="step-text" fill="#065f46">3.2 中介效应检验</text>
+  <rect x="264" y="860" width="424" height="34" class="formula-box"/>
+  <text x="282" y="888" class="formula">ab* ~ Bootstrap(B=1,000) → 95% CI [LLCI, ULCI]</text>
+  <text x="708" y="878" class="note">弃用 Baron &amp; Kenny 逐步法（检验力较低）与 Sobel 检验（正态假设）；</text>
+  <text x="708" y="895" class="note">改用 Bootstrap 非参数法，依次检验 <tspan class="note-bold">a、b、ab、c′</tspan> 四个系数显著性</text>
+
+  <!-- 路径图：双组并行 -->
+  <rect x="64" y="916" width="510" height="120" class="panel-dash"/>
+  <text x="319" y="936" text-anchor="middle" class="panel-title">组 1：传统媒体信息获取通道</text>
+  <rect x="254" y="946" width="150" height="32" class="var-box"/>
+  <text x="329" y="967" text-anchor="middle" class="var-text">权威媒介信任 M₁</text>
+  <rect x="84" y="992" width="150" height="32" class="var-box"/>
+  <text x="159" y="1013" text-anchor="middle" class="var-text">传统媒体信息获取 X₁</text>
+  <rect x="414" y="992" width="146" height="32" class="var-box"/>
+  <text x="487" y="1013" text-anchor="middle" class="var-text">舆论监督积极性 Y</text>
+  <line x1="224" y1="996" x2="260" y2="980" class="path-line"/>
+  <text x="230" y="986" class="path-label">a</text>
+  <line x1="398" y1="980" x2="434" y2="996" class="path-line"/>
+  <text x="406" y="986" class="path-label">b</text>
+  <line x1="234" y1="1012" x2="410" y2="1012" class="path-line"/>
+  <text x="306" y="1006" class="path-label">c′（直接）</text>
+
+  <rect x="610" y="916" width="510" height="120" class="panel-dash"/>
+  <text x="865" y="936" text-anchor="middle" class="panel-title">组 2：新媒体信息获取通道</text>
+  <rect x="800" y="946" width="150" height="32" class="var-box"/>
+  <text x="875" y="967" text-anchor="middle" class="var-text">非权威媒介信任 M₂</text>
+  <rect x="630" y="992" width="150" height="32" class="var-box"/>
+  <text x="705" y="1013" text-anchor="middle" class="var-text">新媒体信息获取 X₂</text>
+  <rect x="960" y="992" width="146" height="32" class="var-box"/>
+  <text x="1033" y="1013" text-anchor="middle" class="var-text">舆论监督积极性 Y</text>
+  <line x1="770" y1="996" x2="806" y2="980" class="path-line"/>
+  <text x="776" y="986" class="path-label">a</text>
+  <line x1="944" y1="980" x2="980" y2="996" class="path-line"/>
+  <text x="952" y="986" class="path-label">b</text>
+  <line x1="780" y1="1012" x2="956" y2="1012" class="path-line"/>
+  <text x="852" y="1006" class="path-label">c′（直接）</text>
+
+  <line x1="594" y1="1050" x2="594" y2="1072" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 4：实证结果 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1076" width="1100" height="304" class="card"/>
+  <path d="M 44,1088 Q 44,1076 56,1076 L 1132,1076 Q 1144,1076 1144,1088 L 1144,1116 L 44,1116 Z" fill="url(#gradStage4)"/>
+  <text x="68" y="1102" class="stage-title">4. 实证结果（路径系数与效应分解）</text>
+  <text x="1120" y="1101" text-anchor="end" class="stage-tag">* p&lt;0.05 ，** p&lt;0.01 ，*** p&lt;0.001</text>
+
+  <rect x="45" y="1116" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1133" class="col-title">通道 / 项目</text>
+  <text x="268" y="1133" class="col-title">路径系数估计（a · b · ab · c′）</text>
+  <text x="708" y="1133" class="col-title">效应判定与机理</text>
+
+  <!-- Row 4.1 -->
+  <rect x="64" y="1152" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1180" text-anchor="middle" class="step-text" fill="#9f1239">4.1 传统媒体通道</text>
+  <rect x="264" y="1152" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1180" class="formula-sm">c′=0.216*** · a=0.197*** · b=−0.092*** · ab=−0.018***</text>
+  <text x="708" y="1162" class="note">直接效应显著为正；权威媒介信任的间接效应显著为负，与直接效应</text>
+  <text x="708" y="1179" class="note">方向相反 → <tspan class="note-bold">遮掩效应</tspan>：总效应（0.198***）＜直接效应</text>
+
+  <!-- Row 4.2 -->
+  <rect x="64" y="1208" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1236" text-anchor="middle" class="step-text" fill="#9f1239">4.2 新媒体通道</text>
+  <rect x="264" y="1208" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1236" class="formula-sm">c′=0.039 (p=0.052) · a=0.067*** · b=0.212*** · ab=0.014***</text>
+  <text x="708" y="1218" class="note">直接效应不显著而间接路径显著、总效应显著（0.054, p=0.009）</text>
+  <text x="708" y="1235" class="note">→ <tspan class="note-bold">完全中介</tspan>：作用几乎完全经由非权威媒介信任传导</text>
+
+  <!-- Row 4.3 -->
+  <rect x="64" y="1264" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1292" text-anchor="middle" class="step-text" fill="#9f1239">4.3 遮掩效应机理</text>
+  <rect x="264" y="1264" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1292" class="formula-sm">c (0.198) &lt; c′ (0.216) ⇒ 权威信任部分抵消直接动员</text>
+  <text x="708" y="1274" class="note">对权威媒体的高度信任产生“替代性交托心理”——公众将监督职责</text>
+  <text x="708" y="1291" class="note">交托给权威媒体代行，部分抵消信息接触的直接动员作用</text>
+
+  <!-- Row 4.4 -->
+  <rect x="64" y="1320" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1348" text-anchor="middle" class="step-text" fill="#9f1239">4.4 控制变量</text>
+  <rect x="264" y="1320" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1348" class="formula-sm">性别 −0.111**/−0.163*** · 年龄 −0.020* · 收入 0.004*/p=0.058</text>
+  <text x="708" y="1330" class="note">性别在两组均显著负向（男性积极性更高）；年龄仅传统媒体模型显著；</text>
+  <text x="708" y="1347" class="note">收入在两组分别为显著与边缘显著（p=0.043 / p=0.058）</text>
+
+  <line x1="594" y1="1380" x2="594" y2="1402" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 5：假设检验与政策含义 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1406" width="1100" height="248" class="card"/>
+  <path d="M 44,1418 Q 44,1406 56,1406 L 1132,1406 Q 1144,1406 1144,1418 L 1144,1446 L 44,1446 Z" fill="url(#gradStage5)"/>
+  <text x="68" y="1432" class="stage-title">5. 假设检验结果与政策含义</text>
+  <text x="1120" y="1431" text-anchor="end" class="stage-tag">H₂ 拒绝 · H₁、H₃–H₈ 全部支持</text>
+
+  <rect x="45" y="1446" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1463" class="col-title">结论 / 建议</text>
+  <text x="268" y="1463" class="col-title">核心命题</text>
+  <text x="708" y="1463" class="col-title">阐释与政策指向</text>
+
+  <!-- Row 5.1 -->
+  <rect x="64" y="1482" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1510" text-anchor="middle" class="step-text" fill="#5b21b6">5.1 假设检验汇总</text>
+  <rect x="264" y="1482" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1510" class="formula">H₂ ✗ 拒绝 ;  H₁、H₃–H₈ ✓ 全部支持</text>
+  <text x="708" y="1500" class="note">H2（新媒体信息获取直接提升监督积极性）被拒绝——其效应完全经由</text>
+  <text x="708" y="1517" class="note">非权威媒介信任间接传导；其余假设均获数据支持</text>
+
+  <!-- Row 5.2 -->
+  <rect x="64" y="1538" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1566" text-anchor="middle" class="step-text" fill="#5b21b6">5.2 传统媒体政策</text>
+  <rect x="264" y="1538" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1566" class="formula">拓宽公众参与渠道 → 克服“交托效应”抑制</text>
+  <text x="708" y="1556" class="note">传统媒体应开设更多参与性栏目与互动渠道，降低替代性交托心理，</text>
+  <text x="708" y="1573" class="note">释放信息接触对监督积极性的直接动员作用</text>
+
+  <!-- Row 5.3 -->
+  <rect x="64" y="1594" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1622" text-anchor="middle" class="step-text" fill="#5b21b6">5.3 新媒体政策</text>
+  <rect x="264" y="1594" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1622" class="formula">协同治理 → 保障信息真实性 → 巩固 M₂ 中介</text>
+  <text x="708" y="1602" class="note">以政府、平台、用户协同治理保障非权威渠道信息真实性，</text>
+  <text x="708" y="1619" class="note">巩固非权威媒介信任这一关键中介，维系监督积极性传导路径</text>
+
+  <text x="600" y="1682" text-anchor="middle" class="footer">建模路线：研究假设（H1–H8）→ 网民社会意识调查 N=2,379 → 变量测量（因子分析 / 指数加总 / 李克特量表）→ 双组并行中介模型（Mplus 7.4）→ Bootstrap 中介检验 → 遮掩效应与完全中介判定 → 政策含义</text>
+</svg>

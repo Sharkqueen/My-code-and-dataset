@@ -1,0 +1,31 @@
+# ============================================================
+# LoRA 模型融合配置
+# 将训练好的适配器合并到基础模型，生成可在 GPU 上推理的完整模型
+# ============================================================
+
+# 基础模型：训练时使用的原始模型（非量化版本）
+# 可以是 Hugging Face 模型 ID，也可以是本地路径
+base_model: 'D:\ANACONDA\VLMmodels\Qwen3-VL-8B-Instruct'
+
+# LoRA 适配器目录：训练脚本 save_adapter_dir 指定的路径
+adapter_path: 'F:\Python-Project\Qwen3_VL\Train\Sft_train\output_lora_adapter'
+
+# 融合后完整模型的输出目录
+output_dir: 'D:\ANACONDA\VLMmodels\Qwen3-VL-8B-Instruct-sft-lora'
+
+# 最大序列长度，与训练时保持一致
+max_seq_length: 2048
+
+# 融合时的精度：bfloat16 / float16 / float32
+# Ampere 及以上架构（3090/4090/A100）推荐 bfloat16
+# 显存紧张或老架构 GPU 可用 float16
+torch_dtype: "bfloat16"
+
+# 保存方式：merged_16bit 输出完整 16-bit 模型（推荐，兼容 vLLM 等推理框架）
+save_method: "merged_16bit"
+
+# 融合设备：cuda 表示在 GPU 上执行融合
+device: "cuda"
+
+# 是否信任远程代码（Qwen3-VL 等模型通常需要）
+trust_remote_code: true

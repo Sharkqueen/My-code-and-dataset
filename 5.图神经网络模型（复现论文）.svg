@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1840" viewBox="0 0 1220 1840" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <!-- 阶段标题渐变 -->
+    <linearGradient id="gradStage1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gradStage2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="gradStage3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gradStage4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="gradStage5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="gradStage6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .main-title { font-size: 23px; font-weight: bold; fill: #0f172a; }
+      .sub-title { font-size: 13px; fill: #64748b; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; filter: url(#cardShadow); }
+      .col-header { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .col-title { font-size: 12px; font-weight: bold; fill: #475569; }
+      .stage-title { font-size: 15.5px; font-weight: bold; fill: #ffffff; }
+      .stage-tag { font-size: 12px; fill: #e2e8f0; }
+      .step-badge { rx: 6; stroke-width: 1; }
+      .step-text { font-size: 13px; font-weight: bold; }
+      .formula-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .formula { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 14.5px; fill: #0f172a; }
+      .metric-formula { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 15px; font-weight: bold; fill: #9f1239; }
+      .note { font-size: 12.2px; fill: #475569; }
+      .note-bold { font-weight: bold; fill: #1e293b; }
+      .flow-arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .bypass-arrow { stroke: #7c3aed; stroke-width: 2; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrowPurple); }
+      .pill-bg { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; rx: 10; }
+      .pill-text { font-size: 11.5px; font-weight: bold; fill: #334155; }
+      .sub { font-size: 10px; }
+      .sup { font-size: 10px; }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1220" height="1840" class="bg"/>
+
+  <!-- 顶部标题栏 -->
+  <text x="594" y="40" text-anchor="middle" class="main-title">GAT 谣言检测核心流程（Twitter15 训练 → Twitter16 跨数据集评估）</text>
+  <text x="594" y="64" text-anchor="middle" class="sub-title">1. 双数据集准备 (Twitter15 &amp; 16)  →  2. DeepGAT 模型(精简四步)  →  3. Twitter15 训练  →  4. 加载权重评估 Twitter16  →  5. 评估指标  →  6. 预测结果统计</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 1：数据准备（Twitter15 & Twitter16 双数据集同构准备） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="84" width="1100" height="212" class="card"/>
+  <path d="M 44,96 Q 44,84 56,84 L 1132,84 Q 1144,84 1144,96 L 1144,124 L 44,124 Z" fill="url(#gradStage1)"/>
+  <text x="68" y="110" class="stage-title">1. 数据准备（Twitter15 训练集 &amp; Twitter16 评估集同构构建）</text>
+  <text x="1120" y="109" text-anchor="end" class="stage-tag">gat_prepared.py · 统一 5000 维词频特征与图结构</text>
+
+  <!-- 表头 -->
+  <rect x="45" y="124" width="1098" height="26" class="col-header"/>
+  <text x="68" y="141" class="col-title">处理步骤</text>
+  <text x="268" y="141" class="col-title">数学形式与数据结构</text>
+  <text x="708" y="141" class="col-title">符号定义与双数据集说明</text>
+
+  <!-- Row 1.1 -->
+  <rect x="64" y="160" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="182" text-anchor="middle" class="step-text" fill="#1e40af">1.1 四类标签映射</text>
+  <rect x="264" y="160" width="424" height="34" class="formula-box"/>
+  <text x="280" y="182" class="formula">y ∈ { 0, 1, 2, 3 }</text>
+  <text x="704" y="182" class="note">两数据集统一标签：0 = non-rumor/news，1 = false，2 = true，3 = unverified</text>
+
+  <!-- Row 1.2 -->
+  <rect x="64" y="204" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="226" text-anchor="middle" class="step-text" fill="#1e40af">1.2 事件传播树图</text>
+  <rect x="264" y="204" width="424" height="34" class="formula-box"/>
+  <text x="280" y="226" class="formula">G<tspan dy="4" class="sub">e</tspan><tspan dy="-4"> = ( V</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> , E</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> ) ,   X</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> ∈ ℝ</tspan><tspan dy="-6" class="sup">|V_e|×5000</tspan></text>
+  <text x="704" y="226" class="note"><tspan class="note-bold">V_e</tspan> 为推文节点集（5000 维词频向量 <tspan class="note-bold">X_e</tspan>）；<tspan class="note-bold">E_e</tspan> 为父→子转发/回复有向边</text>
+
+  <!-- Row 1.3 -->
+  <rect x="64" y="248" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="270" text-anchor="middle" class="step-text" fill="#1e40af">1.3 双数据集封装</text>
+  <rect x="264" y="248" width="424" height="34" class="formula-box"/>
+  <text x="280" y="270" class="formula">D<tspan dy="4" class="sub">15</tspan><tspan dy="-4"> (Twitter15)  &amp;  D</tspan><tspan dy="4" class="sub">16</tspan><tspan dy="-4"> (Twitter16) → rumor_graphs.pt</tspan></text>
+  <text x="704" y="270" class="note"><tspan class="note-bold">D_15</tspan> 用于模型训练与五折验证；<tspan class="note-bold">D_16</tspan> 独立构建，用于跨数据集推理与泛化评估</text>
+
+  <!-- 箭头 1 -> 2 (Twitter15 主干流) -->
+  <line x1="594" y1="296" x2="594" y2="334" class="flow-arrow"/>
+  <rect x="464" y="302" width="260" height="22" class="pill-bg"/>
+  <text x="594" y="317" text-anchor="middle" class="pill-text">输入 Twitter15 (D_15) 构建与训练</text>
+
+  <!-- 右侧跨数据集通道：Twitter16 (D_16) 从阶段 1 直达阶段 4 -->
+  <path d="M 1144,265 L 1182,265 L 1182,995 L 1148,995" class="bypass-arrow"/>
+  <rect x="1168" y="530" width="26" height="220" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="1181" y="640" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5b21b6" transform="rotate(90 1181 640)">Twitter16 评估集 (D_16) 直达推理</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 2：模型搭建（DeepGAT 精简核心四步） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="338" width="1100" height="256" class="card"/>
+  <path d="M 44,350 Q 44,338 56,338 L 1132,338 Q 1144,338 1144,350 L 1144,378 L 44,378 Z" fill="url(#gradStage2)"/>
+  <text x="68" y="364" class="stage-title">2. 模型搭建（DeepGAT Architecture · 核心四步）</text>
+  <text x="1120" y="363" text-anchor="end" class="stage-tag">输入投影 → 6层多头GAT → 残差+LN+JK → 双池化分类头</text>
+
+  <!-- 表头 -->
+  <rect x="45" y="378" width="1098" height="26" class="col-header"/>
+  <text x="68" y="395" class="col-title">核心模块</text>
+  <text x="268" y="395" class="col-title">前向传播计算公式</text>
+  <text x="708" y="395" class="col-title">机制作用与符号说明</text>
+
+  <!-- Row 2.1 -->
+  <rect x="64" y="414" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="436" text-anchor="middle" class="step-text" fill="#3730a3">2.1 输入线性投影</text>
+  <rect x="264" y="414" width="424" height="34" class="formula-box"/>
+  <text x="280" y="436" class="formula">h<tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">(0)</tspan><tspan dy="6"> = Dropout( ReLU( W</tspan><tspan dy="4" class="sub">in</tspan><tspan dy="-4"> x</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4"> + b</tspan><tspan dy="4" class="sub">in</tspan><tspan dy="-4"> ) )</tspan></text>
+  <text x="704" y="436" class="note">将 5000 维稀疏词频映射为 <tspan class="note-bold">d</tspan> 维节点初始隐表示 <tspan class="note-bold">h_i^(0)</tspan>，<tspan class="note-bold">W_in ∈ ℝ^(d×5000)</tspan></text>
+
+  <!-- Row 2.2 -->
+  <rect x="64" y="458" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="480" text-anchor="middle" class="step-text" fill="#3730a3">2.2 多头 GAT 层 (×6)</text>
+  <rect x="264" y="458" width="424" height="34" class="formula-box"/>
+  <text x="280" y="480" class="formula">h̄<tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">(l)</tspan><tspan dy="6"> = (1/4) ∑</tspan><tspan dy="4" class="sub">k=1..4</tspan><tspan dy="-4"> ∑</tspan><tspan dy="4" class="sub">j∈N(i)</tspan><tspan dy="-4"> α</tspan><tspan dy="4" class="sub">ij</tspan><tspan dy="-10" class="sup">(k)</tspan><tspan dy="6"> W</tspan><tspan dy="-6" class="sup">(k)</tspan><tspan dy="6"> h</tspan><tspan dy="4" class="sub">j</tspan><tspan dy="-10" class="sup">(l−1)</tspan></text>
+  <text x="704" y="480" class="note">注意力权重 <tspan class="note-bold">α_ij = softmax_j(LeakyReLU(aᵀ[Wh_i‖Wh_j]))</tspan>；4 头取平均，堆叠 6 层</text>
+
+  <!-- Row 2.3 -->
+  <rect x="64" y="502" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="524" text-anchor="middle" class="step-text" fill="#3730a3">2.3 残差 + LN + JK</text>
+  <rect x="264" y="502" width="424" height="34" class="formula-box"/>
+  <text x="280" y="524" class="formula">h<tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">(l)</tspan><tspan dy="6"> = ReLU(LN(h</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">(l−1)</tspan><tspan dy="6"> + h̄</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">(l)</tspan><tspan dy="6">)) ,  H</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">JK</tspan><tspan dy="6"> = W</tspan><tspan dy="4" class="sub">JK</tspan><tspan dy="-4">(‖</tspan><tspan dy="4" class="sub">l=0..L</tspan><tspan dy="-4"> h</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-10" class="sup">(l)</tspan><tspan dy="6">)</tspan></text>
+  <text x="704" y="524" class="note">残差与 LayerNorm 抑制深层过平滑；<tspan class="note-bold">JK</tspan> 拼接各层输出降维，融合局部与全局信息</text>
+
+  <!-- Row 2.4 -->
+  <rect x="64" y="546" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="568" text-anchor="middle" class="step-text" fill="#3730a3">2.4 双池化与分类头</text>
+  <rect x="264" y="546" width="424" height="34" class="formula-box"/>
+  <text x="280" y="568" class="formula">g = [ mean(H<tspan dy="-6" class="sup">JK</tspan><tspan dy="6">) ‖ max(H</tspan><tspan dy="-6" class="sup">JK</tspan><tspan dy="6">) ] ,   o = W</tspan><tspan dy="4" class="sub">cls</tspan><tspan dy="-4"> g + b</tspan><tspan dy="4" class="sub">cls</tspan><tspan dy="-4"> ∈ ℝ</tspan><tspan dy="-6" class="sup">4</tspan></text>
+  <text x="704" y="568" class="note">mean+max 拼接得 2d 维图表示 <tspan class="note-bold">g</tspan>，经线性分类头输出四类未归一化 logits <tspan class="note-bold">o</tspan></text>
+
+  <!-- 箭头 2 -> 3 -->
+  <line x1="594" y1="594" x2="594" y2="624" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 3：训练（基于 Twitter15 数据集训练并保存权重） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="628" width="1100" height="212" class="card"/>
+  <path d="M 44,640 Q 44,628 56,628 L 1132,628 Q 1144,628 1144,640 L 1144,668 L 44,668 Z" fill="url(#gradStage3)"/>
+  <text x="68" y="654" class="stage-title">3. 模型训练（基于 Twitter15 数据集 D_15 训练与保存权重）</text>
+  <text x="1120" y="653" text-anchor="end" class="stage-tag">gat_train.py · Twitter15 分层五折 + 全量模型训练</text>
+
+  <!-- 表头 -->
+  <rect x="45" y="668" width="1098" height="26" class="col-header"/>
+  <text x="68" y="685" class="col-title">训练环节</text>
+  <text x="268" y="685" class="col-title">目标函数与权重保存准则</text>
+  <text x="708" y="685" class="col-title">Twitter15 训练细节说明</text>
+
+  <!-- Row 3.1 -->
+  <rect x="64" y="704" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="726" text-anchor="middle" class="step-text" fill="#065f46">3.1 Twitter15 五折训练</text>
+  <rect x="264" y="704" width="424" height="34" class="formula-box"/>
+  <text x="280" y="726" class="formula">D<tspan dy="4" class="sub">15</tspan><tspan dy="-4"> = ⋃</tspan><tspan dy="4" class="sub">k=1..5</tspan><tspan dy="-4"> F</tspan><tspan dy="4" class="sub">k</tspan><tspan dy="-4"> ,   θ</tspan><tspan dy="4" class="sub">15</tspan><tspan dy="-10" class="sup">(k)*</tspan><tspan dy="6"> = argmax Acc</tspan><tspan dy="4" class="sub">test</tspan><tspan dy="-4">(F</tspan><tspan dy="4" class="sub">k</tspan><tspan dy="-4">)</tspan></text>
+  <text x="704" y="726" class="note">对 <tspan class="note-bold">Twitter15</tspan> 分层五折划分，保存每折最优权重 <tspan class="note-bold">gat_foldK_best.pt</tspan> 并统计五折指标</text>
+
+  <!-- Row 3.2 -->
+  <rect x="64" y="748" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="770" text-anchor="middle" class="step-text" fill="#065f46">3.2 交叉熵损失优化</text>
+  <rect x="264" y="748" width="424" height="34" class="formula-box"/>
+  <text x="280" y="770" class="formula">L(θ; D<tspan dy="4" class="sub">15</tspan><tspan dy="-4">) = −(1/|D</tspan><tspan dy="4" class="sub">15</tspan><tspan dy="-4">|) ∑</tspan><tspan dy="4" class="sub">e∈D_15</tspan><tspan dy="-4"> ∑</tspan><tspan dy="4" class="sub">c=0..3</tspan><tspan dy="-4"> 𝟙[y</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4">=c] log softmax(o</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4">)</tspan><tspan dy="4" class="sub">c</tspan></text>
+  <text x="704" y="770" class="note">在 <tspan class="note-bold">D_15</tspan> 上计算逐样本交叉熵损失，通过 Adam(lr, weight_decay) 反向传播更新参数</text>
+
+  <!-- Row 3.3 -->
+  <rect x="64" y="792" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="814" text-anchor="middle" class="step-text" fill="#065f46">3.3 导出 Twitter15 权重</text>
+  <rect x="264" y="792" width="424" height="34" class="formula-box"/>
+  <text x="280" y="814" class="formula">θ<tspan dy="4" class="sub">15</tspan><tspan dy="-10" class="sup">*</tspan><tspan dy="6">  →  gat_foldK_best.pt  /  gat_final_best.pt</tspan></text>
+  <text x="704" y="814" class="note">完成全量 <tspan class="note-bold">Twitter15</tspan> 综合模型训练，产出最终预训练权重 <tspan class="note-bold">θ*_15</tspan> 供跨数据集评估</text>
+
+  <!-- 箭头 3 -> 4 (权重迁移) -->
+  <line x1="594" y1="840" x2="594" y2="878" class="flow-arrow"/>
+  <rect x="444" y="846" width="300" height="22" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2"/>
+  <text x="594" y="861" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5b21b6">迁移加载 Twitter15 训练权重 θ*_15</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 4：跨数据集推理与评估（加载 Twitter15 权重 → 评估 Twitter16） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="882" width="1100" height="212" class="card"/>
+  <path d="M 44,894 Q 44,882 56,882 L 1132,882 Q 1144,882 1144,894 L 1144,922 L 44,922 Z" fill="url(#gradStage4)"/>
+  <text x="68" y="908" class="stage-title">4. 跨数据集推理与评估（加载 Twitter15 权重 → 在 Twitter16 上评估）</text>
+  <text x="1120" y="907" text-anchor="end" class="stage-tag">gat_inference.py · 跨数据集泛化能力验证</text>
+
+  <!-- 表头 -->
+  <rect x="45" y="922" width="1098" height="26" class="col-header"/>
+  <text x="68" y="939" class="col-title">跨集推理步骤</text>
+  <text x="268" y="939" class="col-title">迁移推理与评估计算公式</text>
+  <text x="708" y="939" class="col-title">Twitter16 评估机制说明</text>
+
+  <!-- Row 4.1 -->
+  <rect x="64" y="958" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="980" text-anchor="middle" class="step-text" fill="#5b21b6">4.1 加载 Twitter15 权重</text>
+  <rect x="264" y="958" width="424" height="34" class="formula-box"/>
+  <text x="280" y="980" class="formula">o<tspan dy="4" class="sub">e</tspan><tspan dy="-4"> = DeepGAT( G</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> ∈ D</tspan><tspan dy="4" class="sub">16</tspan><tspan dy="-4"> ;  θ</tspan><tspan dy="4" class="sub">15</tspan><tspan dy="-10" class="sup">*</tspan><tspan dy="6"> ) ,   eval() &amp; no_grad()</tspan></text>
+  <text x="704" y="980" class="note">加载 <tspan class="note-bold">Twitter15</tspan> 权重 <tspan class="note-bold">θ*_15</tspan>，关闭 Dropout；输入预处理好的 <tspan class="note-bold">Twitter16 (D_16)</tspan> 样本图</text>
+
+  <!-- Row 4.2 -->
+  <rect x="64" y="1002" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1024" text-anchor="middle" class="step-text" fill="#5b21b6">4.2 概率计算与预测</text>
+  <rect x="264" y="1002" width="424" height="34" class="formula-box"/>
+  <text x="280" y="1024" class="formula">p<tspan dy="4" class="sub">e,c</tspan><tspan dy="-4"> = exp(o</tspan><tspan dy="4" class="sub">e,c</tspan><tspan dy="-4">) / ∑</tspan><tspan dy="4" class="sub">c'=0..3</tspan><tspan dy="-4"> exp(o</tspan><tspan dy="4" class="sub">e,c'</tspan><tspan dy="-4">) ,   ŷ</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> = argmax</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> p</tspan><tspan dy="4" class="sub">e,c</tspan></text>
+  <text x="704" y="1024" class="note">输出 <tspan class="note-bold">Twitter16</tspan> 样本的四类概率分布 <tspan class="note-bold">p_e,c</tspan> 及最高置信度类别 <tspan class="note-bold">ŷ_e</tspan></text>
+
+  <!-- Row 4.3 -->
+  <rect x="64" y="1046" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1068" text-anchor="middle" class="step-text" fill="#5b21b6">4.3 Twitter16 评估导出</text>
+  <rect x="264" y="1046" width="424" height="34" class="formula-box"/>
+  <text x="280" y="1068" class="formula">Acc<tspan dy="4" class="sub">16</tspan><tspan dy="-4"> = (1/|D</tspan><tspan dy="4" class="sub">16</tspan><tspan dy="-4">|) ∑</tspan><tspan dy="4" class="sub">e∈D_16</tspan><tspan dy="-4"> 𝟙[ ŷ</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> = y</tspan><tspan dy="4" class="sub">e</tspan><tspan dy="-4"> ]  →  导出预测 CSV</tspan></text>
+  <text x="704" y="1068" class="note">对 <tspan class="note-bold">Twitter16</tspan> 全数据集 (或文件夹/单图) 比对真实标签 <tspan class="note-bold">y_e</tspan>，统计跨集准确率并保存 CSV</text>
+
+  <!-- 箭头 4 -> 5 -->
+  <line x1="594" y1="1094" x2="594" y2="1120" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 5：模型评估指标（2×2 卡片网格） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1124" width="1100" height="270" class="card"/>
+  <path d="M 44,1136 Q 44,1124 56,1124 L 1132,1124 Q 1144,1124 1144,1136 L 1144,1164 L 44,1164 Z" fill="url(#gradStage5)"/>
+  <text x="68" y="1150" class="stage-title">5. 模型评估指标（Twitter15 五折验证 &amp; Twitter16 跨集评估 · 第 c 类）</text>
+  <text x="1120" y="1149" text-anchor="end" class="stage-tag">混淆矩阵统计 · 总体与逐类指标</text>
+
+  <!-- 指标卡片 1：准确率 (Top-Left) -->
+  <rect x="64" y="1178" width="518" height="94" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <rect x="80" y="1190" width="156" height="24" rx="4" fill="#ffe4e6"/>
+  <text x="158" y="1207" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9f1239">准确率（Accuracy）</text>
+  <text x="250" y="1208" class="metric-formula">Acc = (TP + TN) / (TP + TN + FP + FN)</text>
+  <line x1="80" y1="1224" x2="566" y2="1224" stroke="#fecdd3" stroke-width="1"/>
+  <text x="80" y="1246" class="note"><tspan class="note-bold">TP</tspan> 真阳性、<tspan class="note-bold">TN</tspan> 真阴性、<tspan class="note-bold">FP</tspan> 假阳性、<tspan class="note-bold">FN</tspan> 假阴性；衡量全部样本中预测正确的总体比例</text>
+
+  <!-- 指标卡片 2：召回率 (Top-Right) -->
+  <rect x="606" y="1178" width="518" height="94" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <rect x="622" y="1190" width="148" height="24" rx="4" fill="#ffe4e6"/>
+  <text x="696" y="1207" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9f1239">召回率（Recall）</text>
+  <text x="786" y="1208" class="metric-formula">Recall<tspan dy="4" class="sub">c</tspan><tspan dy="-4"> = TP</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> / (TP</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> + FN</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4">)</tspan></text>
+  <line x1="622" y1="1224" x2="1108" y2="1224" stroke="#fecdd3" stroke-width="1"/>
+  <text x="622" y="1246" class="note">真实为类别 <tspan class="note-bold">c</tspan> 的样本中，被正确预测为 <tspan class="note-bold">c</tspan> 的比例（衡量查全能力，反映漏报程度）</text>
+
+  <!-- 指标卡片 3：精确率 (Bottom-Left) -->
+  <rect x="64" y="1284" width="518" height="94" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <rect x="80" y="1296" width="156" height="24" rx="4" fill="#ffe4e6"/>
+  <text x="158" y="1313" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9f1239">精确率（Precision）</text>
+  <text x="250" y="1314" class="metric-formula">Precision<tspan dy="4" class="sub">c</tspan><tspan dy="-4"> = TP</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> / (TP</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> + FP</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4">)</tspan></text>
+  <line x1="80" y1="1330" x2="566" y2="1330" stroke="#fecdd3" stroke-width="1"/>
+  <text x="80" y="1352" class="note">预测为类别 <tspan class="note-bold">c</tspan> 的样本中，真实也为 <tspan class="note-bold">c</tspan> 的比例（衡量查准能力，反映误报程度）</text>
+
+  <!-- 指标卡片 4：F1 分数 (Bottom-Right) -->
+  <rect x="606" y="1284" width="518" height="94" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <rect x="622" y="1296" width="148" height="24" rx="4" fill="#ffe4e6"/>
+  <text x="696" y="1313" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9f1239">调和平均（F1-Score）</text>
+  <text x="782" y="1314" class="metric-formula">F1<tspan dy="4" class="sub">c</tspan><tspan dy="-4"> = 2 · Precision</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> · Recall</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> / (Precision</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4"> + Recall</tspan><tspan dy="4" class="sub">c</tspan><tspan dy="-4">)</tspan></text>
+  <line x1="622" y1="1330" x2="1108" y2="1330" stroke="#fecdd3" stroke-width="1"/>
+  <text x="622" y="1352" class="note">精确率与召回率的调和平均；对低值敏感，综合评价模型在 Twitter15/16 上的分类性能</text>
+
+  <!-- 箭头 5 -> 6 -->
+  <line x1="594" y1="1394" x2="594" y2="1424" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 6：预测结果统计（folder_top1.csv） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1428" width="1100" height="368" class="card"/>
+  <path d="M 44,1440 Q 44,1428 56,1428 L 1132,1428 Q 1144,1428 1144,1440 L 1144,1468 L 44,1468 Z" fill="url(#gradStage6)"/>
+  <text x="68" y="1454" class="stage-title">6. 预测结果统计（folder_top1.csv · Twitter16 跨集推理导出）</text>
+  <text x="1120" y="1453" text-anchor="end" class="stage-tag">N=1490 · 四类预测分布 · 置信度统计</text>
+
+  <!-- 表头 -->
+  <rect x="45" y="1468" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1485" class="col-title">统计维度</text>
+  <text x="268" y="1485" class="col-title">统计结果（含分布条形图）</text>
+  <text x="708" y="1485" class="col-title">说明</text>
+
+  <!-- Row 6.1 -->
+  <rect x="64" y="1502" width="184" height="34" fill="#f0f9ff" stroke="#bae6fd" class="step-badge"/>
+  <text x="156" y="1524" text-anchor="middle" class="step-text" fill="#075985">6.1 预测总量</text>
+  <rect x="264" y="1502" width="424" height="34" class="formula-box"/>
+  <text x="280" y="1524" class="formula">N = 1,490 条 Twitter16 事件图预测</text>
+  <text x="708" y="1524" class="note">导出字段：file / pred_label / pred_class / top1_prob / 四类概率 p_e,c</text>
+
+  <!-- Row 6.2：类别分布条形图 -->
+  <rect x="64" y="1548" width="184" height="124" fill="#f0f9ff" stroke="#bae6fd" class="step-badge"/>
+  <text x="156" y="1604" text-anchor="middle" class="step-text" fill="#075985">6.2 四类分布</text>
+  <text x="156" y="1626" text-anchor="middle" font-size="10.5" fill="#64748b">（样本数 / 占比）</text>
+  <rect x="264" y="1548" width="424" height="124" class="formula-box"/>
+  <text x="282" y="1571" font-size="12" font-weight="bold" fill="#0f172a">non-rumor</text>
+  <rect x="380" y="1560" width="230" height="14" fill="#e2e8f0" rx="3"/>
+  <rect x="380" y="1560" width="230" height="14" fill="#0284c7" rx="3"/>
+  <text x="672" y="1571" text-anchor="end" font-size="12" fill="#0f172a">693 · 46.51%</text>
+  <text x="282" y="1599" font-size="12" font-weight="bold" fill="#0f172a">true</text>
+  <rect x="380" y="1588" width="230" height="14" fill="#e2e8f0" rx="3"/>
+  <rect x="380" y="1588" width="104" height="14" fill="#0d9488" rx="3"/>
+  <text x="672" y="1599" text-anchor="end" font-size="12" fill="#0f172a">314 · 21.07%</text>
+  <text x="282" y="1627" font-size="12" font-weight="bold" fill="#0f172a">unverified</text>
+  <rect x="380" y="1616" width="230" height="14" fill="#e2e8f0" rx="3"/>
+  <rect x="380" y="1616" width="89" height="14" fill="#7c3aed" rx="3"/>
+  <text x="672" y="1627" text-anchor="end" font-size="12" fill="#0f172a">267 · 17.92%</text>
+  <text x="282" y="1655" font-size="12" font-weight="bold" fill="#0f172a">false</text>
+  <rect x="380" y="1644" width="230" height="14" fill="#e2e8f0" rx="3"/>
+  <rect x="380" y="1644" width="72" height="14" fill="#be123c" rx="3"/>
+  <text x="672" y="1655" text-anchor="end" font-size="12" fill="#0f172a">216 · 14.50%</text>
+  <text x="708" y="1580" class="note">类别分布不均衡：non-rumor（0）占比近半，false（1）类最少（216 条，14.5%）；</text>
+  <text x="708" y="1600" class="note">true（2）21.1%、unverified（3）17.9% 居中；</text>
+  <text x="708" y="1620" class="note">分布不均衡提示需结合第 5 阶段逐类 Precision / Recall / F1 评估，</text>
+  <text x="708" y="1640" class="note">避免总体准确率掩盖少数类表现</text>
+
+  <!-- Row 6.3 -->
+  <rect x="64" y="1690" width="184" height="34" fill="#f0f9ff" stroke="#bae6fd" class="step-badge"/>
+  <text x="156" y="1712" text-anchor="middle" class="step-text" fill="#075985">6.3 置信度统计</text>
+  <rect x="264" y="1690" width="424" height="34" class="formula-box"/>
+  <text x="280" y="1712" class="formula">E[top1] = 0.9457 · ≥0.99: 67.3% · &lt;0.7: 6.9%</text>
+  <text x="708" y="1706" class="note">1,003 条（67.3%）top1 概率 ≥ 0.99，高置信预测占主导；</text>
+  <text x="708" y="1722" class="note">102 条（6.9%）&lt; 0.7，集中于 non-rumor 与 true 边界，可作人工复核候选</text>
+
+  <!-- Row 6.4 -->
+  <rect x="64" y="1736" width="184" height="34" fill="#f0f9ff" stroke="#bae6fd" class="step-badge"/>
+  <text x="156" y="1758" text-anchor="middle" class="step-text" fill="#075985">6.4 逐类平均置信度</text>
+  <rect x="264" y="1736" width="424" height="34" class="formula-box"/>
+  <text x="280" y="1758" class="formula">unv .9627 · non-rumor .9483 · true .9396 · false .9251</text>
+  <text x="708" y="1752" class="note">unverified 类平均置信度最高、false 类最低；四类最低置信度均低于 0.5</text>
+  <text x="708" y="1768" class="note">（0.301 / 0.476 / 0.362 / 0.436），提示存在少量难分类样本</text>
+</svg>

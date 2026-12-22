@@ -1,0 +1,61 @@
+# ============================================================
+# GAT 谣言检测 —— 纯推理配置文件
+# 支持三种推理模式：单图 / 文件夹 / 整个 PyG 数据集
+# 所有路径使用正斜杠 /，避免 Windows 反斜杠在 YAML 中被转义
+# ============================================================
+
+# ---------- 数据配置 ----------
+data:
+  # PyG 数据集根目录（必须包含 processed/ 子目录）
+  pyg_root: "F:/NLP_Dataset/GNN/twitter15_pyg"
+
+  # processed/ 下的数据集文件名（只写文件名）
+  processed_name: "rumor_graphs.pt"
+
+  # 分类类别数：四分类
+  num_classes: 4
+
+  # 类别名称，顺序必须与标签 0~3 一致
+  class_names:
+    - "non-rumor"    # 标签 0
+    - "false"        # 标签 1
+    - "true"         # 标签 2
+    - "unverified"   # 标签 3
+
+# ---------- 模型结构（必须与训练时完全一致） ----------
+model:
+  in_dim: 5000       # 输入节点特征维度，必须与 .npz 中 x 的列数一致
+  hidden: 64         # 隐藏层维度
+  num_layers: 6      # GAT 层数
+  heads: 4           # 多头注意力头数
+  dropout: 0.3       # Dropout 概率（推理时 eval 模式不生效，但结构必须一致）
+  use_jk: true       # 是否使用 Jumping Knowledge
+  pool: "mean_max"   # 图级池化方式：mean / max / mean_max
+
+# ---------- 推理配置 ----------
+inference:
+  # 训练好的模型权重路径
+  ckpt_path: "F:/NLP_Dataset/GNN/checkpoints/gat_fold1_best.pt"
+
+  # 推理设备："cuda" 或 "cpu"；无 GPU 时自动回退
+  device: "cuda"
+
+  # 整个 PyG 数据集推理时的批大小（逐图推理设为 1 最稳）
+  batch_size: 1
+
+  # ---------- 自动识别输入类型 ----------
+  # 填一个路径，脚本自动判断：
+  #   - 如果以 .npz 结尾且是文件 → 单图推理
+  #   - 如果是目录               → 文件夹推理
+  #   - 留空或路径不存在          → 跳过单图/文件夹推理
+  input_path: "F:/NLP_Dataset/GNN/twitter15"
+
+  # 单图推理结果 CSV 的保存路径（input_path 是 .npz 时使用）
+  single_save_path: "F:/NLP_Dataset/GNN/logs/single_top1.csv"
+
+  # 文件夹推理结果 CSV 的保存路径（input_path 是目录时使用）
+  folder_save_path: "F:/NLP_Dataset/GNN/logs/folder_top1.csv"
+
+  # ---------- 整个 PyG 数据集推理（独立开关） ----------
+  run_dataset_inference: false
+  save_path: "F:/NLP_Dataset/GNN/logs/inference_top1_only.csv"

@@ -1,0 +1,11 @@
+#1.传递自己的数据集路径（训练集、验证集、测试集）
+train: HelmetDataset-YOLO-Train/images # 务必要在datasets下
+val: HelmetDataset-YOLO-Val/images # 务必要在datasets下
+test: HelmetDataset-YOLO-Test/images # 务必要在datasets下
+
+# Classes
+names:
+  0: motor
+  1: no helmet
+  2: number
+  3: with helmet

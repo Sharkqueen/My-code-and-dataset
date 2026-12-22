@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2360" viewBox="0 0 1500 2360" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="orangeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="purpleArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="gIndigo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#065f46"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a3412"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #64748b; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; filter: url(#shadow); }
+      .bar { font-size: 15.5px; font-weight: 700; fill: #ffffff; }
+      .tag { font-size: 12px; fill: #e2e8f0; }
+      .head { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .subhead { font-size: 12.5px; font-weight: 700; fill: #1e293b; }
+      .txt { font-size: 12.2px; fill: #334155; }
+      .small { font-size: 11.5px; fill: #475569; }
+      .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 13.8px; fill: #0f172a; }
+      .mathS { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 12.6px; fill: #0f172a; }
+      .fbox { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .card { fill: #ffffff; stroke: #dbe3ec; stroke-width: 1.2; rx: 10; }
+      .subcard { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.1; rx: 8; }
+      .blue { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1.2; rx: 8; }
+      .purple { fill: #f5f3ff; stroke: #ddd6fe; stroke-width: 1.2; rx: 8; }
+      .green { fill: #ecfdf5; stroke: #a7f3d0; stroke-width: 1.2; rx: 8; }
+      .orange { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.2; rx: 8; }
+      .pilltxt { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .divider { stroke: #e2e8f0; stroke-width: 1; }
+      .flow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .flowBlue { stroke: #2563eb; stroke-width: 2.6; fill: none; marker-end: url(#blueArrow); }
+      .flowOrange { stroke: #ea580c; stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; marker-end: url(#orangeArrow); }
+      .flowPurple { stroke: #7c3aed; stroke-width: 2; stroke-dasharray: 6 4; fill: none; marker-end: url(#purpleArrow); }
+      .sub { font-size: 9.5px; }
+      .sup { font-size: 9.5px; }
+      .foot { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="2360" class="bg"/>
+
+  <!-- 顶部标题 -->
+  <text x="750" y="42" text-anchor="middle" class="title">视觉修辞构造与传播效果：变量测量体系与分层调节回归模型</text>
+  <text x="750" y="68" text-anchor="middle" class="subtitle">研究假设 (H1–H4)  →  1. 视觉修辞构造自变量 (X)  →  2. 传播效果因变量 (Y)  →  3. 情感唤醒调节变量 (W)  →  4. 控制变量 (C) 与分层回归</text>
+
+  <!-- ====================================================================== -->
+  <!-- 〇、研究假设 -->
+  <!-- ====================================================================== -->
+  <rect x="50" y="90" width="1400" height="170" class="panel"/>
+  <path d="M50 104 Q50 90 64 90 H1436 Q1450 90 1450 104 V128 H50Z" fill="url(#gBlue)"/>
+  <text x="74" y="115" class="bar">〇、研究假设（Research Hypotheses）</text>
+  <text x="1425" y="114" text-anchor="end" class="tag">H1–H3 对应模型一主效应 · H4 对应模型二交互项与简单斜率</text>
+
+  <rect x="72" y="144" width="322" height="96" class="blue"/>
+  <text x="92" y="170" class="head" fill="#1e40af">H1｜语图关系效应</text>
+  <text x="92" y="194" class="txt">语图关系（语义对齐 s_sem 与情感</text>
+  <text x="92" y="214" class="txt">对齐 d_val）显著影响传播效果。</text>
+
+  <rect x="416" y="144" width="322" height="96" class="purple"/>
+  <text x="436" y="170" class="head" fill="#5b21b6">H2｜意象构造效应</text>
+  <text x="436" y="194" class="txt">意象构造（意象丰富性 H 与原型</text>
+  <text x="436" y="214" class="txt">性 I）显著影响传播效果。</text>
+
+  <rect x="760" y="144" width="322" height="96" class="green"/>
+  <text x="780" y="170" class="head" fill="#065f46">H3｜隐喻 / 转喻效应</text>
+  <text x="780" y="194" class="txt">隐喻/转喻显著性（隐喻强度 M_m 与</text>
+  <text x="780" y="214" class="txt">转喻强度 M_prod）显著影响传播效果。</text>
+
+  <rect x="1104" y="144" width="324" height="96" class="orange"/>
+  <text x="1124" y="170" class="head" fill="#9a3412">H4｜情感唤醒调节效应</text>
+  <text x="1124" y="194" class="txt">情感唤醒水平调节上述效应，高/中</text>
+  <text x="1124" y="214" class="txt">唤醒组斜率与低唤醒组存在显著差异。</text>
+
+  <!-- ====================================================================== -->
+  <!-- 1. 自变量：视觉修辞构造 -->
+  <!-- ====================================================================== -->
+  <rect x="50" y="284" width="1400" height="626" class="panel"/>
+  <path d="M50 298 Q50 284 64 284 H1436 Q1450 284 1450 298 V322 H50Z" fill="url(#gIndigo)"/>
+  <text x="74" y="309" class="bar">1. 自变量：视觉修辞构造（语图关系 · 意象构造 · 隐喻/转喻三个层面）</text>
+  <text x="1425" y="308" text-anchor="end" class="tag">Qwen3-VL + RF-DETR 多模态管线 · 200–300 帖人工效度锚定</text>
+
+  <!-- 列 A：语图关系 -->
+  <rect x="72" y="340" width="436" height="550" class="card"/>
+  <text x="92" y="368" class="head" fill="#1e40af">（1）语图关系</text>
+  <text x="92" y="388" class="small">理论依据：《视觉修辞学》（刘涛）语图论（统摄 / 对话叙事）</text>
+  <line x1="92" y1="400" x2="488" y2="400" class="divider"/>
+
+  <rect x="90" y="414" width="400" height="148" class="subcard"/>
+  <text x="106" y="436" class="subhead">（1.1）语义对齐 s_sem（余弦距离）</text>
+  <rect x="106" y="446" width="368" height="32" class="fbox"/>
+  <text x="120" y="467" class="math">s<tspan dy="3" class="sub">sem</tspan><tspan dy="-3"> = 1 − cos( u</tspan><tspan dy="3" class="sub">img</tspan><tspan dy="-3"> , u</tspan><tspan dy="3" class="sub">text</tspan><tspan dy="-3"> )</tspan></text>
+  <text x="106" y="498" class="small">① Qwen3-VL LoRA 四分类微调：一致 / 错位-反讽 / 无关 / 补充；</text>
+  <text x="106" y="518" class="small">② 提取图像与文本最后一层隐状态计算余弦距离，测量错位程度；</text>
+  <text x="106" y="538" class="small">③ 关系分类标签（离散）与余弦距离（连续）二者择一代表 s_sem。</text>
+
+  <rect x="90" y="574" width="400" height="156" class="subcard"/>
+  <text x="106" y="596" class="subhead">（1.2）情感对齐 d_val</text>
+  <rect x="106" y="606" width="368" height="32" class="fbox"/>
+  <text x="120" y="627" class="mathS">d<tspan dy="3" class="sub">val</tspan><tspan dy="-3"> = |Val</tspan><tspan dy="3" class="sub">img</tspan><tspan dy="-3"> − Val</tspan><tspan dy="3" class="sub">text</tspan><tspan dy="-3">|  或  sign(Val</tspan><tspan dy="3" class="sub">img</tspan><tspan dy="-3"> − Val</tspan><tspan dy="3" class="sub">text</tspan><tspan dy="-3">) ∈ {−1,0,+1}</tspan></text>
+  <text x="106" y="658" class="small">① 双提示模板分别要求 Qwen3-VL“仅看图”与“仅看配文”判断效价；</text>
+  <text x="106" y="678" class="small">② 设噪声阈值 ε = 0.1，当 d_val &lt; ε 时作为噪声编码为 0；</text>
+  <text x="106" y="698" class="small">③ 情感错位幅度与错位方向二者择一代表 d_val。</text>
+
+  <rect x="90" y="742" width="400" height="130" class="blue"/>
+  <text x="106" y="766" class="subhead" fill="#1e40af">（1.3）效度锚定</text>
+  <text x="106" y="790" class="small">• 抽取 200–300 帖样本由编码员人工评定，计算与 s_sem、d_val</text>
+  <text x="106" y="810" class="small">  的一致性（Cohen's κ 或 Spearman 相关）；</text>
+  <text x="106" y="830" class="small">• 人工标注子样本即微调数据的一部分，效度检验与训练共享成本；</text>
+  <text x="106" y="850" class="small">• 达标则报告效度系数，不达标则调整微调数据或提示设计。</text>
+
+  <!-- 列 B：意象构造 -->
+  <rect x="532" y="340" width="436" height="550" class="card"/>
+  <text x="552" y="368" class="head" fill="#5b21b6">（2）意象构造</text>
+  <text x="552" y="388" class="small">理论依据：《视觉修辞学》意象论（意象作为认知基模与携“意”之符）</text>
+  <line x1="552" y1="400" x2="948" y2="400" class="divider"/>
+
+  <rect x="550" y="414" width="400" height="148" class="subcard"/>
+  <text x="566" y="436" class="subhead">（2.1）意象丰富性 H（香农熵）</text>
+  <rect x="566" y="446" width="368" height="32" class="fbox"/>
+  <text x="580" y="467" class="math">H = − ∑<tspan dy="3" class="sub">i=1..k</tspan><tspan dy="-3"> p</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-3"> ln p</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-3">   （置信度阈值 ≥ 0.5）</tspan></text>
+  <text x="566" y="498" class="small">① RF-DETR（保留 DINOv2 骨干）在 COCO 80 类基础上用数百张人工</text>
+  <text x="566" y="518" class="small">  标注图（国旗/人群/标语/建筑等）微调检测头；</text>
+  <text x="566" y="538" class="small">② 统计各类别框数量或面积占比 p_i 求熵；低于置信度 0.5 视作噪声剔除。</text>
+
+  <rect x="550" y="574" width="400" height="156" class="subcard"/>
+  <text x="566" y="596" class="subhead">（2.2）原型性 I（余弦相似度）</text>
+  <rect x="566" y="606" width="368" height="32" class="fbox"/>
+  <text x="580" y="627" class="math">I<tspan dy="3" class="sub">i</tspan><tspan dy="-3"> = cos( p</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-3"> , p̄</tspan><tspan dy="3" class="sub">g(i)</tspan><tspan dy="-3"> )</tspan></text>
+  <text x="566" y="658" class="small">① 构建参照组 g：按视觉 K-means 聚类分组，或按 Qwen3-VL 主题分组；</text>
+  <text x="566" y="678" class="small">② 计算组内物象分布均值质心 p̄_g（代表“原型物象配方”）；</text>
+  <text x="566" y="698" class="small">③ 对照嵌入原型性与类别分布原型性，区分“构成偏离”与“风格偏离”。</text>
+
+  <rect x="550" y="742" width="400" height="130" class="purple"/>
+  <text x="566" y="766" class="subhead" fill="#5b21b6">（2.3）效度锚定</text>
+  <text x="566" y="790" class="small">• 抽取 200–300 帖样本，由编码员人工评定：（1）视觉物象类别</text>
+  <text x="566" y="810" class="small">  丰富程度；（2）与同类图像“常规视觉配方”的接近程度；</text>
+  <text x="566" y="830" class="small">• 计算人工评分与 H、I 的一致性（Cohen's κ 或 Spearman 相关）；</text>
+  <text x="566" y="850" class="small">• 达标（如 κ ≥ 0.5）报告效度系数，否则调整检测词表或分组方式。</text>
+
+  <!-- 列 C：隐喻 / 转喻 -->
+  <rect x="992" y="340" width="436" height="550" class="card"/>
+  <text x="1012" y="368" class="head" fill="#065f46">（3）隐喻 / 转喻层面</text>
+  <text x="1012" y="388" class="small">理论依据：Ortony (1979) 显著性失衡理论 &amp; ViMET 视觉转喻基准</text>
+  <line x1="1012" y1="400" x2="1408" y2="400" class="divider"/>
+
+  <rect x="1010" y="414" width="400" height="220" class="subcard"/>
+  <text x="1026" y="436" class="subhead">（3.1）隐喻显著性 M_m（显著性失衡公式）</text>
+  <rect x="1026" y="446" width="368" height="50" class="fbox"/>
+  <text x="1038" y="465" class="mathS">I(x,y) = g( f<tspan dy="3" class="sub">y</tspan><tspan dy="-3">(X∩Y) − f</tspan><tspan dy="3" class="sub">x</tspan><tspan dy="-3">(X∩Y) ) ,   f</tspan><tspan dy="3" class="sub">r_j</tspan><tspan dy="-3">(c) = 1 / 2</tspan><tspan dy="-5" class="sup">ρ_j(c)−1</tspan></text>
+  <text x="1038" y="486" class="mathS">I<tspan dy="-5" class="sup">+</tspan><tspan dy="5"> = max{ I(r</tspan><tspan dy="3" class="sub">a</tspan><tspan dy="-3">, r</tspan><tspan dy="3" class="sub">b</tspan><tspan dy="-3">), I(r</tspan><tspan dy="3" class="sub">b</tspan><tspan dy="-3">, r</tspan><tspan dy="3" class="sub">a</tspan><tspan dy="-3">) }  →  M</tspan><tspan dy="3" class="sub">m</tspan><tspan dy="-3"> = ∑</tspan><tspan dy="3" class="sub">h_θ=1</tspan><tspan dy="-3"> I</tspan><tspan dy="-5" class="sup">+</tspan></text>
+  <text x="1026" y="516" class="small">① RF-DETR 取前 k 区域两两配对 P_m；② Qwen3-VL 独立抽区域属性并排序；</text>
+  <text x="1026" y="536" class="small">③ 取属性交集 C_ab 算显著性差得 I(r_a,r_b)（I&gt;0 表 r_b 为源域、r_a 为目标域）；</text>
+  <text x="1026" y="556" class="small">④ 双向取最大得失衡强度 I⁺ 并记录源域方向；</text>
+  <text x="1026" y="576" class="small">⑤ Qwen3-VL LoRA 二分类判别器 h_θ 过滤，仅对 h_θ=1 的区域对累加 I⁺ 得 M_m。</text>
+
+  <rect x="1010" y="646" width="400" height="226" class="green"/>
+  <text x="1026" y="668" class="subhead" fill="#065f46">（3.2）转喻显著性 M_prod（两阶段测量）</text>
+  <rect x="1026" y="678" width="368" height="52" class="fbox"/>
+  <text x="1038" y="697" class="mathS">阶段一：Acc<tspan dy="3" class="sub">met</tspan><tspan dy="-3"> = (1/N) ∑ 𝟙[t̂</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-3"> = t</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-5" class="sup">*</tspan><tspan dy="2">] ≥ θ</tspan><tspan dy="3" class="sub">acc</tspan><tspan dy="-3"> (0.60)</tspan></text>
+  <text x="1038" y="719" class="mathS">阶段二：E(s) = max c<tspan dy="3" class="sub">k</tspan><tspan dy="-3">·Area(b</tspan><tspan dy="3" class="sub">k</tspan><tspan dy="-3">)/Area(I) ,  M</tspan><tspan dy="3" class="sub">prod</tspan><tspan dy="-3"> = E</tspan><tspan dy="3" class="sub">total</tspan><tspan dy="-3"> · C(t</tspan><tspan dy="-5" class="sup">*</tspan><tspan dy="5">)</tspan></text>
+  <text x="1026" y="750" class="small">• 第一阶段（准确性门槛）：RF-DETR 提取源域线索 D + Qwen-VL 四选一</text>
+  <text x="1026" y="770" class="small">  推断目标概念 t*；参照 ViMET 设阈值 Acc_met ≥ 0.60 方可进入第二阶段；</text>
+  <text x="1026" y="790" class="small">• 第二阶段（连续强度）：源域面积加权显著性 E_total(I) × 目标概念推断</text>
+  <text x="1026" y="810" class="small">  置信度 C(t*) = p(t*)；无源域线索时 E_total = 0，则转喻强度为 0。</text>
+
+  <!-- ====================================================================== -->
+  <!-- 2. 因变量：传播效果 -->
+  <!-- ====================================================================== -->
+  <rect x="50" y="934" width="1400" height="356" class="panel"/>
+  <path d="M50 948 Q50 934 64 934 H1436 Q1450 934 1450 948 V972 H50Z" fill="url(#gTeal)"/>
+  <text x="74" y="959" class="bar">2. 因变量：传播效果（扩散规模 · 瀑流深度 · 结构病毒性 · 跨社区性）</text>
+  <text x="1425" y="958" text-anchor="end" class="tag">有向图 G_p = (V_p, E_p) · 统一以“行为记录编号”为节点</text>
+
+  <!-- 左侧：采集与建图 -->
+  <rect x="72" y="990" width="420" height="278" class="green"/>
+  <text x="92" y="1016" class="head" fill="#065f46">（1）数据采集、清洗与建图</text>
+  <text x="92" y="1042" class="small">• 抓取：以原帖为种子，抓直接转发与逐层嵌套回复（固定时间窗）；</text>
+  <text x="92" y="1064" class="small">• 清洗：① 按行为记录唯一编号去重；② 断链边保留并标记，深度从</text>
+  <text x="92" y="1084" class="small">  可达部分算，S_p 限最大连通分量；③ 成环用最短路径；④ 异常账号剔除重跑；</text>
+  <text x="92" y="1106" class="small">• 建图 G_p=(V_p,E_p)：节点为原帖作者+行为记录编号，边为父记录→本记录；</text>
+  <text x="92" y="1126" class="small">  保留同账号多次转发为多条边，与 R_p = |E_p| 口径严格一致。</text>
+  <rect x="90" y="1146" width="384" height="104" class="orange"/>
+  <text x="106" y="1170" class="subhead" fill="#9a3412">关键约束：星型退化说明</text>
+  <text x="106" y="1192" class="small">若平台不提供“被回复/被转发对象”字段，只能退化为星型结构</text>
+  <text x="106" y="1212" class="small">（所有行为直接连原帖），此时扩散深度恒为 1、结构病毒性退化</text>
+  <text x="106" y="1232" class="small">为 1，必须在论文中明确报告这一限制。</text>
+
+  <!-- 右侧 2×2 因变量卡片 -->
+  <rect x="514" y="990" width="444" height="132" class="card"/>
+  <text x="534" y="1016" class="head">（2.1）扩散规模 R_p</text>
+  <rect x="534" y="1026" width="404" height="32" class="fbox"/>
+  <text x="548" y="1047" class="math">R<tspan dy="3" class="sub">p</tspan><tspan dy="-3"> = |E</tspan><tspan dy="3" class="sub">p</tspan><tspan dy="-3">| = 时间窗内去重转发边数 + 回复边数</tspan></text>
+  <text x="534" y="1080" class="small">按原帖编号分组计数，无扩散补 R_p = 0；</text>
+  <text x="534" y="1100" class="small">回归模型：负二项回归（方差远大于均值，克服泊松低估标准误）。</text>
+
+  <rect x="980" y="990" width="448" height="132" class="card"/>
+  <text x="1000" y="1016" class="head">（2.2）瀑流深度 D_p</text>
+  <rect x="1000" y="1026" width="408" height="32" class="fbox"/>
+  <text x="1014" y="1047" class="math">D<tspan dy="3" class="sub">p</tspan><tspan dy="-3"> = max</tspan><tspan dy="3" class="sub">i∈V_p</tspan><tspan dy="-3"> dist(root, i)</tspan></text>
+  <text x="1000" y="1080" class="small">对 G_p 从根节点做广度优先遍历，取最远节点跳数（有环取最短路径）；</text>
+  <text x="1000" y="1100" class="small">回归模型：负二项回归（或有序 Logit 作为稳健性对照）。</text>
+
+  <rect x="514" y="1136" width="444" height="132" class="card"/>
+  <text x="534" y="1162" class="head">（2.3）结构病毒性 S_p（Goel et al., 2016）</text>
+  <rect x="534" y="1172" width="404" height="32" class="fbox"/>
+  <text x="548" y="1193" class="math">S<tspan dy="3" class="sub">p</tspan><tspan dy="-3"> = [ 1 / (n(n − 1)) ] ∑</tspan><tspan dy="3" class="sub">i≠j</tspan><tspan dy="-3"> d</tspan><tspan dy="3" class="sub">ij</tspan></text>
+  <text x="534" y="1226" class="small">级联树最大连通分量内所有可达节点对最短路径的平均长度（Wiener 归一化）；</text>
+  <text x="534" y="1246" class="small">回归模型：OLS 回归（S_p 右偏，稳健性报告 log(S_p + 1)）。</text>
+
+  <rect x="980" y="1136" width="448" height="132" class="card"/>
+  <text x="1000" y="1162" class="head">（2.4）跨社区性 X_p（基于模块度 Q_p 最优划分）</text>
+  <rect x="1000" y="1172" width="408" height="32" class="fbox"/>
+  <text x="1014" y="1193" class="mathS">Q<tspan dy="3" class="sub">p</tspan><tspan dy="-3"> = (1/2m)∑[A</tspan><tspan dy="3" class="sub">ij</tspan><tspan dy="-3">−k</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-3">k</tspan><tspan dy="3" class="sub">j</tspan><tspan dy="-3">/2m]δ(c</tspan><tspan dy="3" class="sub">i</tspan><tspan dy="-3">,c</tspan><tspan dy="3" class="sub">j</tspan><tspan dy="-3">)  →  X</tspan><tspan dy="3" class="sub">p</tspan><tspan dy="-3"> = |E</tspan><tspan dy="3" class="sub">跨社区</tspan><tspan dy="-3">| / |E</tspan><tspan dy="3" class="sub">p</tspan><tspan dy="-3">|</tspan></text>
+  <text x="1000" y="1226" class="small">Leiden/Louvain 重复 20 次取最大 Q_p 划分并记录社区数 k；</text>
+  <text x="1000" y="1246" class="small">回归模型：Beta 回归（0/1 边界用零一膨胀 Beta）；Q_p 与 X_p 分开建模。</text>
+
+  <!-- ====================================================================== -->
+  <!-- 3. 交互变量：情感唤醒水平 -->
+  <!-- ====================================================================== -->
+  <rect x="50" y="1314" width="1400" height="330" class="panel"/>
+  <path d="M50 1328 Q50 1314 64 1314 H1436 Q1450 1314 1450 1328 V1352 H50Z" fill="url(#gOrange)"/>
+  <text x="74" y="1339" class="bar">3. 交互变量：情感唤醒水平（高 / 中 / 低三档）</text>
+  <text x="1425" y="1338" text-anchor="end" class="tag">EmoBank 微调 RoBERTa → 评论逐条预测 → 帖子层高唤醒占比 H_v → 三分位分组</text>
+
+  <!-- 5 步横向流程图 -->
+  <rect x="72" y="1370" width="236" height="64" class="orange"/>
+  <text x="190" y="1396" text-anchor="middle" class="pilltxt">（3.1）EmoBank 语料</text>
+  <text x="190" y="1418" text-anchor="middle" class="small">~10k 句 · 仅取唤醒度列 · 官方三划分</text>
+  <line x1="308" y1="1402" x2="342" y2="1402" class="flow"/>
+
+  <rect x="350" y="1370" width="244" height="64" class="orange"/>
+  <text x="472" y="1396" text-anchor="middle" class="pilltxt">（3.2）roberta-base 微调</text>
+  <text x="472" y="1418" text-anchor="middle" class="small">CLS 回归头 · 验证集 MAE 选权重(r≈0.4)</text>
+  <line x1="594" y1="1402" x2="628" y2="1402" class="flow"/>
+
+  <rect x="636" y="1370" width="236" height="64" class="orange"/>
+  <text x="754" y="1396" text-anchor="middle" class="pilltxt">（3.3）评论逐条推理</text>
+  <text x="754" y="1418" text-anchor="middle" class="small">独立 tokenize · 输出 â_i ∈ [1,5]</text>
+  <line x1="872" y1="1402" x2="906" y2="1402" class="flow"/>
+
+  <rect x="914" y="1370" width="236" height="64" class="orange"/>
+  <text x="1032" y="1396" text-anchor="middle" class="pilltxt">（3.4a）归一化与判定</text>
+  <text x="1032" y="1418" text-anchor="middle" class="small">线性映射 [0,1] · 阈值 τ = 0.67</text>
+  <line x1="1150" y1="1402" x2="1184" y2="1402" class="flow"/>
+
+  <rect x="1192" y="1370" width="236" height="64" class="orange"/>
+  <text x="1310" y="1396" text-anchor="middle" class="pilltxt">（3.4b）帖子层汇总分组</text>
+  <text x="1310" y="1418" text-anchor="middle" class="small">高唤醒占比 H_v → 三分位切分</text>
+
+  <!-- 下方左右双卡片 -->
+  <rect x="72" y="1452" width="664" height="172" class="card"/>
+  <text x="92" y="1478" class="head">归一化、评论层高唤醒判定与帖子层汇总公式</text>
+  <rect x="92" y="1490" width="624" height="32" class="fbox"/>
+  <text x="106" y="1511" class="mathS">a<tspan dy="3" class="sub">norm</tspan><tspan dy="-3"> = (a</tspan><tspan dy="3" class="sub">raw</tspan><tspan dy="-3"> − 1) / (5 − 1) ∈ [0, 1]   ;   I</tspan><tspan dy="3" class="sub">high</tspan><tspan dy="-3">(i) = 𝟙[ a</tspan><tspan dy="3" class="sub">norm,i</tspan><tspan dy="-3"> ≥ τ ]  (主阈值 τ = 0.67，稳健性 0.5)</tspan></text>
+  <rect x="92" y="1530" width="624" height="32" class="fbox"/>
+  <text x="106" y="1551" class="mathS">H<tspan dy="3" class="sub">v</tspan><tspan dy="-3"> = ( 该帖下 a</tspan><tspan dy="3" class="sub">norm</tspan><tspan dy="-3"> ≥ τ 的评论数 ) / 有效评论总数   （一帖一值，度量评论区情感氛围）</tspan></text>
+  <text x="92" y="1584" class="small">• 关键前置：建模前确认 EmoBank 原始量表范围（1–5 则归一化，已为 0–1 则跳过），确保阈值与标签量表一致；</text>
+  <text x="92" y="1604" class="small">• 调节变量是帖子层的“高唤醒评论占比 H_v”，而非单条评论档位（参考三档：≤0.33 低 / 0.33–0.67 中 / ≥0.67 高）。</text>
+
+  <rect x="760" y="1452" width="668" height="172" class="card"/>
+  <text x="780" y="1478" class="head">帖子层三分位分组（Group_v）与切分方案对比</text>
+  <rect x="780" y="1490" width="628" height="32" class="fbox"/>
+  <text x="794" y="1511" class="math">低唤醒组(参照)：H<tspan dy="3" class="sub">v</tspan><tspan dy="-3"> ≤ P</tspan><tspan dy="3" class="sub">33</tspan><tspan dy="-3">  ｜  中唤醒组 W</tspan><tspan dy="3" class="sub">中</tspan><tspan dy="-3">：P</tspan><tspan dy="3" class="sub">33</tspan><tspan dy="-3"> &lt; H</tspan><tspan dy="3" class="sub">v</tspan><tspan dy="-3"> &lt; P</tspan><tspan dy="3" class="sub">67</tspan><tspan dy="-3">  ｜  高唤醒组 W</tspan><tspan dy="3" class="sub">高</tspan><tspan dy="-3">：H</tspan><tspan dy="3" class="sub">v</tspan><tspan dy="-3"> ≥ P</tspan><tspan dy="3" class="sub">67</tspan></text>
+  <rect x="780" y="1532" width="628" height="76" class="orange"/>
+  <text x="796" y="1556" class="small">• 推荐主方案：“高唤醒评论占比 H_v + 样本三分位（P_33, P_67）”，完整保留评论区内部情感分布异质性；</text>
+  <text x="796" y="1576" class="small">• 备选对照方案：若直接以 0、0.33、0.67 为切点，需先对每帖计算评论唤醒度均值 ā_v 再切分；</text>
+  <text x="796" y="1596" class="small">  但均值方案会将评论区内部异质性压缩为单一均值（掩盖少数高唤醒评论驱动氛围），仅作稳健性对照。</text>
+
+  <!-- ====================================================================== -->
+  <!-- 4–5. 控制变量与分层回归模型（含宽敞版概念关系示意图） -->
+  <!-- ====================================================================== -->
+  <rect x="50" y="1668" width="1400" height="642" class="panel"/>
+  <path d="M50 1682 Q50 1668 64 1668 H1436 Q1450 1668 1450 1682 V1706 H50Z" fill="url(#gPurple)"/>
+  <text x="74" y="1693" class="bar">4–5. 控制变量与分层回归模型（模型关系示意图 · 回归方程 · 简单斜率）</text>
+  <text x="1425" y="1692" text-anchor="end" class="tag">所有变量均在帖子层（一帖一值） · 四个传播效果因变量分别建模</text>
+
+  <!-- 宽敞版：分层回归模型关系示意图 -->
+  <rect x="72" y="1724" width="1356" height="332" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="96" y="1752" class="head" fill="#312e81">分层调节回归模型关系示意图（Conceptual Moderation Framework）</text>
+  <line x1="96" y1="1764" x2="1404" y2="1764" class="divider"/>
+
+  <!-- 左侧框：自变量 X -->
+  <rect x="100" y="1814" width="350" height="172" class="card" filter="url(#shadow)"/>
+  <path d="M100 1824 Q100 1814 110 1814 H440 Q450 1814 450 1824 V1848 H100Z" fill="url(#gIndigo)"/>
+  <text x="275" y="1836" text-anchor="middle" font-size="13px" font-weight="700" fill="#ffffff">自变量 X｜视觉修辞构造</text>
+  <rect x="118" y="1860" width="314" height="32" class="blue"/>
+  <text x="275" y="1881" text-anchor="middle" class="txt">（1）语图关系：语义对齐 s_sem / 情感对齐 d_val</text>
+  <rect x="118" y="1900" width="314" height="32" class="purple"/>
+  <text x="275" y="1921" text-anchor="middle" class="txt">（2）意象构造：意象丰富性 H / 原型性 I</text>
+  <rect x="118" y="1940" width="314" height="32" class="green"/>
+  <text x="275" y="1961" text-anchor="middle" class="txt">（3）隐喻转喻：隐喻强度 M_m / 转喻强度 M_prod</text>
+
+  <!-- 右侧框：因变量 Y -->
+  <rect x="1050" y="1814" width="350" height="172" class="card" filter="url(#shadow)"/>
+  <path d="M1050 1824 Q1050 1814 1060 1814 H1390 Q1400 1814 1400 1824 V1848 H1050Z" fill="url(#gTeal)"/>
+  <text x="1225" y="1836" text-anchor="middle" font-size="13px" font-weight="700" fill="#ffffff">因变量 Y｜传播效果（分别建模）</text>
+  <rect x="1068" y="1860" width="314" height="26" class="green"/>
+  <text x="1082" y="1878" class="small"><tspan font-weight="700" fill="#065f46">• 扩散规模 R_p</tspan>  —— 负二项回归（NB）</text>
+  <rect x="1068" y="1892" width="314" height="26" class="green"/>
+  <text x="1082" y="1910" class="small"><tspan font-weight="700" fill="#065f46">• 瀑流深度 D_p</tspan>  —— 负二项 / 有序 Logit</text>
+  <rect x="1068" y="1924" width="314" height="26" class="green"/>
+  <text x="1082" y="1942" class="small"><tspan font-weight="700" fill="#065f46">• 结构病毒性 S_p</tspan> —— OLS（稳健性 log(S_p+1)）</text>
+  <rect x="1068" y="1956" width="314" height="26" class="green"/>
+  <text x="1082" y="1974" class="small"><tspan font-weight="700" fill="#065f46">• 跨社区性 X_p</tspan>  —— Beta 回归（logit 链接）</text>
+
+  <!-- 中央上方框：调节变量 W -->
+  <rect x="550" y="1776" width="400" height="68" class="orange" filter="url(#shadow)"/>
+  <text x="750" y="1802" text-anchor="middle" class="head" fill="#9a3412">调节变量 W｜情感唤醒水平（H_v 三分位）</text>
+  <text x="750" y="1826" text-anchor="middle" class="small">低唤醒组（参照组） ｜ 中唤醒组虚拟变量 W_中 ｜ 高唤醒组虚拟变量 W_高</text>
+
+  <!-- 主效应水平箭头 X -> Y -->
+  <line x1="450" y1="1900" x2="1042" y2="1900" class="flowBlue"/>
+  <rect x="486" y="1864" width="196" height="26" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="584" y="1882" text-anchor="middle" font-size="11.5px" font-weight="700" fill="#1d4ed8">主效应 β₁（检验 H1–H3）</text>
+
+  <!-- 交互作用节点 ⊗ 与调节垂直箭头 -->
+  <circle cx="750" cy="1900" r="13" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="750" y="1905" text-anchor="middle" font-size="14px" font-weight="700" fill="#ea580c">×</text>
+  <line x1="750" y1="1844" x2="750" y2="1881" class="flowOrange"/>
+  <rect x="768" y="1854" width="236" height="26" rx="13" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+  <text x="886" y="1872" text-anchor="middle" font-size="11.5px" font-weight="700" fill="#c2410c">调节效应 β₄, β₅（检验 H4）</text>
+
+  <!-- 中央下方框：控制变量 C -->
+  <rect x="550" y="1958" width="400" height="76" class="purple" filter="url(#shadow)"/>
+  <text x="750" y="1984" text-anchor="middle" class="head" fill="#5b21b6">4. 控制变量 C｜账号与内容特征</text>
+  <text x="750" y="2006" text-anchor="middle" class="small">账号粉丝数 log(粉丝数) · 内容主题（虚拟变量） · 内容时长 · 发布时间（时段）</text>
+  <text x="750" y="2024" text-anchor="middle" class="small">（同一账号贡献多帖时控制账号与内容差异）</text>
+
+  <!-- 控制变量路径箭头 C -> Y -->
+  <path d="M 950 1996 H 1005 V 1940 H 1042" class="flowPurple"/>
+  <rect x="960" y="2004" width="110" height="24" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.1"/>
+  <text x="1015" y="2020" text-anchor="middle" font-size="11px" font-weight="700" fill="#6d28d9">控制效应 γ</text>
+
+  <!-- 底部左右并排：分层回归方程 + 简单斜率与稳健性 -->
+  <rect x="72" y="2072" width="664" height="218" class="card"/>
+  <text x="92" y="2098" class="head" fill="#4c1d95">5. 分层回归方程（模型一 vs. 模型二）</text>
+  <rect x="92" y="2110" width="624" height="68" class="subcard"/>
+  <text x="108" y="2132" class="subhead">模型一（主效应模型 · 检验 H1、H2、H3）：</text>
+  <text x="108" y="2160" class="math">Y = β<tspan dy="3" class="sub">0</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">1</tspan><tspan dy="-3">X + β</tspan><tspan dy="3" class="sub">2</tspan><tspan dy="-3">W</tspan><tspan dy="3" class="sub">中</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">3</tspan><tspan dy="-3">W</tspan><tspan dy="3" class="sub">高</tspan><tspan dy="-3"> + γC + ε</tspan></text>
+
+  <rect x="92" y="2188" width="624" height="86" class="subcard"/>
+  <text x="108" y="2210" class="subhead">模型二（交互效应模型 · 检验 H4 情感唤醒调节）：</text>
+  <text x="108" y="2238" class="mathS">Y = β<tspan dy="3" class="sub">0</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">1</tspan><tspan dy="-3">X + β</tspan><tspan dy="3" class="sub">2</tspan><tspan dy="-3">W</tspan><tspan dy="3" class="sub">中</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">3</tspan><tspan dy="-3">W</tspan><tspan dy="3" class="sub">高</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">4</tspan><tspan dy="-3">(X × W</tspan><tspan dy="3" class="sub">中</tspan><tspan dy="-3">) + β</tspan><tspan dy="3" class="sub">5</tspan><tspan dy="-3">(X × W</tspan><tspan dy="3" class="sub">高</tspan><tspan dy="-3">) + γC + ε</tspan></text>
+  <text x="108" y="2262" class="small">交互检验：比较两模型的 R² 变化（ΔR²），若 β₄ 或 β₅ 显著，说明情感唤醒调节效应成立。</text>
+
+  <rect x="760" y="2072" width="668" height="218" class="card"/>
+  <text x="780" y="2098" class="head" fill="#4c1d95">简单斜率分析（Simple Slopes）与稳健性检验</text>
+  <rect x="780" y="2110" width="628" height="68" class="purple"/>
+  <text x="796" y="2132" class="subhead" fill="#5b21b6">各唤醒组简单斜率：</text>
+  <text x="950" y="2132" class="math">slope<tspan dy="3" class="sub">低</tspan><tspan dy="-3"> = β</tspan><tspan dy="3" class="sub">1</tspan><tspan dy="-3">  ｜  slope</tspan><tspan dy="3" class="sub">中</tspan><tspan dy="-3"> = β</tspan><tspan dy="3" class="sub">1</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">4</tspan><tspan dy="-3">  ｜  slope</tspan><tspan dy="3" class="sub">高</tspan><tspan dy="-3"> = β</tspan><tspan dy="3" class="sub">1</tspan><tspan dy="-3"> + β</tspan><tspan dy="3" class="sub">5</tspan></text>
+  <text x="796" y="2160" class="small">报告各组斜率的非标准化系数、标准误、p 值，并检验高唤醒组与低唤醒组斜率差异的显著性。</text>
+
+  <rect x="780" y="2188" width="628" height="86" class="blue"/>
+  <text x="796" y="2210" class="subhead" fill="#1e40af">三项稳健性检验：</text>
+  <text x="796" y="2232" class="small">① 连续调节检验：将调节变量保留为连续变量 H_v，执行连续 × 连续交互回归；</text>
+  <text x="796" y="2250" class="small">② 账号聚类校正：若同一账号贡献多帖，加入账号固定效应或使用聚类稳健标准误；</text>
+  <text x="796" y="2268" class="small">③ 样本敏感性：对评论数过少的帖子做剔除后的敏感性检验。</text>
+
+  <!-- 底部页脚 -->
+  <text x="750" y="2336" text-anchor="middle" class="foot">完整建模链路：研究假设 (H1–H4) → 视觉修辞三层面自变量测量 (X) → 传播效果四因变量建图计算 (Y) → 评论唤醒度微调推理与三分位分组 (W) → 控制变量纳入 (C) → 分层调节回归与简单斜率检验</text>
+</svg>

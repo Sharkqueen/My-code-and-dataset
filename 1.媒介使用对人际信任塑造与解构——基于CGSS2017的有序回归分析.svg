@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <linearGradient id="gradStage1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gradStage2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="gradStage3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gradStage4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="gradStage5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+
+    <style>
+      .bg { fill: #f8fafc; }
+      .main-title { font-size: 23px; font-weight: bold; fill: #0f172a; }
+      .sub-title { font-size: 13px; fill: #64748b; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; filter: url(#cardShadow); }
+      .col-header { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1; }
+      .col-title { font-size: 12px; font-weight: bold; fill: #475569; }
+      .stage-title { font-size: 15.5px; font-weight: bold; fill: #ffffff; }
+      .stage-tag { font-size: 11.5px; fill: #e2e8f0; }
+      .step-badge { rx: 6; stroke-width: 1; }
+      .step-text { font-size: 13px; font-weight: bold; }
+      .formula-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .formula { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 14.5px; fill: #0f172a; }
+      .formula-sm { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 13.5px; fill: #0f172a; }
+      .note { font-size: 12.2px; fill: #475569; }
+      .note-bold { font-weight: bold; fill: #1e293b; }
+      .flow-arrow { stroke: #475569; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .footer { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1700" class="bg"/>
+
+  <text x="600" y="40" text-anchor="middle" class="main-title">媒介使用对人际信任的塑造与解构——有序回归建模流程（公式推演）</text>
+  <text x="600" y="64" text-anchor="middle" class="sub-title">1. 假设与数据（CGSS 三期）  →  2. 变量设定（Massey 二维信任）  →  3. 有序 Logistic 回归（四模型）  →  4. 实证结果  →  5. 结论与机制归因</text>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 1：研究假设与数据来源 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="84" width="1100" height="248" class="card"/>
+  <path d="M 44,96 Q 44,84 56,84 L 1132,84 Q 1144,84 1144,96 L 1144,124 L 44,124 Z" fill="url(#gradStage1)"/>
+  <text x="68" y="110" class="stage-title">1. 研究假设与数据来源（CGSS 三期数据）</text>
+  <text x="1120" y="109" text-anchor="end" class="stage-tag">H1 总体效应 · H2 媒介间差异</text>
+
+  <rect x="45" y="124" width="1098" height="26" class="col-header"/>
+  <text x="68" y="141" class="col-title">设定步骤</text>
+  <text x="268" y="141" class="col-title">假设表述与数据结构</text>
+  <text x="708" y="141" class="col-title">符号定义与说明</text>
+
+  <!-- Row 1.1 -->
+  <rect x="64" y="160" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="188" text-anchor="middle" class="step-text" fill="#1e40af">1.1 研究假设</text>
+  <rect x="264" y="160" width="424" height="34" class="formula-box"/>
+  <text x="282" y="188" class="formula">H₁ : Media → Trust ;  H₂ : β_k ≢ β_l (k ≠ l)</text>
+  <text x="708" y="178" class="note"><tspan class="note-bold">H1</tspan>：媒介使用影响人际信任；<tspan class="note-bold">H2</tspan>：不同媒介类型的</text>
+  <text x="708" y="195" class="note">影响存在系统性差异（方向与强度分化）</text>
+
+  <!-- Row 1.2 -->
+  <rect x="64" y="216" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="244" text-anchor="middle" class="step-text" fill="#1e40af">1.2 数据来源与清洗</text>
+  <rect x="264" y="216" width="424" height="34" class="formula-box"/>
+  <text x="282" y="244" class="formula">CGSS2017 : 12,582 → 有效 N = 11,680</text>
+  <text x="708" y="234" class="note">剔除缺失、“不知道”及拒答样本；因变量为五级有序分类</text>
+  <text x="708" y="251" class="note">变量，满足有序回归的因变量类型要求</text>
+
+  <!-- Row 1.3 -->
+  <rect x="64" y="272" width="184" height="34" fill="#eff6ff" stroke="#bfdbfe" class="step-badge"/>
+  <text x="156" y="300" text-anchor="middle" class="step-text" fill="#1e40af">1.3 历时对照数据</text>
+  <rect x="264" y="272" width="424" height="34" class="formula-box"/>
+  <text x="282" y="300" class="formula">CGSS2013 (N=11,395) · CGSS2015 (N=10,879)</text>
+  <text x="708" y="290" class="note">另调取 2013、2015 两期同题数据作历时对照，考察媒介</text>
+  <text x="708" y="307" class="note">信任效应的时间稳定性与演化趋势</text>
+
+  <line x1="594" y1="332" x2="594" y2="354" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 2：变量设定 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="358" width="1100" height="248" class="card"/>
+  <path d="M 44,370 Q 44,358 56,358 L 1132,358 Q 1144,358 1144,370 L 1144,398 L 44,398 Z" fill="url(#gradStage2)"/>
+  <text x="68" y="384" class="stage-title">2. 变量设定（Massey 二维信任结构拆解）</text>
+  <text x="1120" y="383" text-anchor="end" class="stage-tag">因变量 · 自变量 · 控制变量</text>
+
+  <rect x="45" y="398" width="1098" height="26" class="col-header"/>
+  <text x="68" y="415" class="col-title">变量类型</text>
+  <text x="268" y="415" class="col-title">测量与赋值方式</text>
+  <text x="708" y="415" class="col-title">符号定义与计分说明</text>
+
+  <!-- Row 2.1 -->
+  <rect x="64" y="434" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="462" text-anchor="middle" class="step-text" fill="#3730a3">2.1 因变量：二维信任</text>
+  <rect x="264" y="434" width="424" height="34" class="formula-box"/>
+  <text x="282" y="462" class="formula">情感信任 Yᴱ ｜ 认知信任 Yᶜ （各 5 级有序）</text>
+  <text x="708" y="452" class="note">情感信任：题目“绝大多数人可信”，<tspan class="note-bold">正向计分</tspan>；</text>
+  <text x="708" y="469" class="note">认知信任：题目“别人会占便宜”，<tspan class="note-bold">反向计分</tspan></text>
+
+  <!-- Row 2.2 -->
+  <rect x="64" y="490" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="518" text-anchor="middle" class="step-text" fill="#3730a3">2.2 自变量：媒介使用</text>
+  <rect x="264" y="490" width="424" height="34" class="formula-box"/>
+  <text x="282" y="518" class="formula">Media = {报纸, 杂志, 广播, 电视, 互联网}</text>
+  <text x="708" y="508" class="note">五类媒介使用频率，1 = 从不，5 = 非常频繁；</text>
+  <text x="708" y="525" class="note">系数 <tspan class="note-bold">b</tspan> 表示使用频率每提升一级的效应变化</text>
+
+  <!-- Row 2.3 -->
+  <rect x="64" y="546" width="184" height="34" fill="#eef2ff" stroke="#c7d2fe" class="step-badge"/>
+  <text x="156" y="574" text-anchor="middle" class="step-text" fill="#3730a3">2.3 控制变量</text>
+  <rect x="264" y="546" width="424" height="34" class="formula-box"/>
+  <text x="282" y="574" class="formula">Person = (性别, 年龄, 年收入, 健康, 社会地位, 经济地位)</text>
+  <text x="708" y="564" class="note">控制人口学与经济社会特征，排除虚假相关；</text>
+  <text x="708" y="581" class="note">用于模型 2 / 模型 4 的稳健性对比设计</text>
+
+  <line x1="594" y1="606" x2="594" y2="628" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 3：模型设定（有序回归） -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="632" width="1100" height="248" class="card"/>
+  <path d="M 44,644 Q 44,632 56,632 L 1132,632 Q 1144,632 1144,644 L 1144,672 L 44,672 Z" fill="url(#gradStage3)"/>
+  <text x="68" y="658" class="stage-title">3. 模型设定（有序 Logistic 回归 · 四模型稳健性设计）</text>
+  <text x="1120" y="657" text-anchor="end" class="stage-tag">Trust_ij = α + β·Media_ij + γ·Person_ij + ε</text>
+
+  <rect x="45" y="672" width="1098" height="26" class="col-header"/>
+  <text x="68" y="689" class="col-title">设定步骤</text>
+  <text x="268" y="689" class="col-title">模型方程与链接函数</text>
+  <text x="708" y="689" class="col-title">符号定义与模型策略</text>
+
+  <!-- Row 3.1 -->
+  <rect x="64" y="708" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="736" text-anchor="middle" class="step-text" fill="#065f46">3.1 基准模型设定</text>
+  <rect x="264" y="708" width="424" height="34" class="formula-box"/>
+  <text x="282" y="736" class="formula">Trustᵢⱼ = α + β·Mediaᵢⱼ + γ·Personᵢⱼ + ε</text>
+  <text x="708" y="726" class="note"><tspan class="note-bold">Trustᵢⱼ</tspan>：情境 i 下个体 j 的人际信任水平；<tspan class="note-bold">Mediaᵢⱼ</tspan> 媒介使用，</text>
+  <text x="708" y="743" class="note"><tspan class="note-bold">Personᵢⱼ</tspan> 个人因素；α 截距，β、γ 系数向量，ε 随机扰动项</text>
+
+  <!-- Row 3.2 -->
+  <rect x="64" y="764" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="792" text-anchor="middle" class="step-text" fill="#065f46">3.2 有序 Logit 链接</text>
+  <rect x="264" y="764" width="424" height="34" class="formula-box"/>
+  <text x="282" y="792" class="formula">logit[P(Yᵢⱼ ≤ k)] = τₖ − Xᵢⱼ′θ ,  ε ~ Logistic</text>
+  <text x="708" y="782" class="note">五级因变量经累积 logit 链接建模：<tspan class="note-bold">τₖ</tspan> 为第 k 个切点截距，</text>
+  <text x="708" y="799" class="note"><tspan class="note-bold">θ = (β, γ)</tspan>；P(Y=k) 由相邻累积概率差分得到</text>
+
+  <!-- Row 3.3 -->
+  <rect x="64" y="820" width="184" height="34" fill="#ecfdf5" stroke="#a7f3d0" class="step-badge"/>
+  <text x="156" y="848" text-anchor="middle" class="step-text" fill="#065f46">3.3 四模型稳健设计</text>
+  <rect x="264" y="820" width="424" height="34" class="formula-box"/>
+  <text x="282" y="848" class="formula">M1/M3 : Media → 情感/认知 ;  M2/M4 : + Person</text>
+  <text x="708" y="838" class="note">模型 1、3 不加控制变量，检验媒介对情感/认知信任的净效应；</text>
+  <text x="708" y="855" class="note">模型 2、4 加入控制变量，对比系数变化以检验稳健性</text>
+
+  <line x1="594" y1="880" x2="594" y2="902" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 4：实证结果 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="906" width="1100" height="416" class="card"/>
+  <path d="M 44,918 Q 44,906 56,906 L 1132,906 Q 1144,906 1144,918 L 1144,946 L 44,946 Z" fill="url(#gradStage4)"/>
+  <text x="68" y="932" class="stage-title">4. 实证结果（模型 2 / 模型 4 · 纳入控制变量）</text>
+  <text x="1120" y="931" text-anchor="end" class="stage-tag">* p&lt;0.05 ，** p&lt;0.01 ，*** p&lt;0.001 ；n.s. 不显著</text>
+
+  <rect x="45" y="946" width="1098" height="26" class="col-header"/>
+  <text x="68" y="963" class="col-title">媒介 / 项目</text>
+  <text x="268" y="963" class="col-title">回归系数与显著性（情感信任 M2 ｜ 认知信任 M4）</text>
+  <text x="708" y="963" class="col-title">效应判定</text>
+
+  <!-- Row 4.1 报纸 -->
+  <rect x="64" y="982" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1010" text-anchor="middle" class="step-text" fill="#9f1239">4.1 阅读报纸</text>
+  <rect x="264" y="982" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1010" class="formula-sm">情感 b=+0.050, p=0.027* ｜ 认知 p=0.695 (n.s.)</text>
+  <text x="708" y="992" class="note">对情感信任显著正向，对认知信任无显著效应；</text>
+  <text x="708" y="1009" class="note">与 H1、H2 方向：单一维度塑造</text>
+
+  <!-- Row 4.2 杂志 -->
+  <rect x="64" y="1038" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1066" text-anchor="middle" class="step-text" fill="#9f1239">4.2 阅读杂志</text>
+  <rect x="264" y="1038" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1066" class="formula-sm">情感 p=0.076 (n.s.) ｜ 认知 b=−0.075, p=0.004**</text>
+  <text x="708" y="1048" class="note">对认知信任显著正向（反向计分下 b=−0.075），</text>
+  <text x="708" y="1065" class="note">对情感信任无显著效应</text>
+
+  <!-- Row 4.3 广播 -->
+  <rect x="64" y="1094" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1122" text-anchor="middle" class="step-text" fill="#9f1239">4.3 听广播</text>
+  <rect x="264" y="1094" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1122" class="formula-sm">情感 p&gt;0.2 (n.s.) ｜ 认知 p&gt;0.2 (n.s.)</text>
+  <text x="708" y="1104" class="note">对两个维度均无统计显著效应；</text>
+  <text x="708" y="1121" class="note">媒介影响力整体式微的例证</text>
+
+  <!-- Row 4.4 电视 -->
+  <rect x="64" y="1150" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1178" text-anchor="middle" class="step-text" fill="#9f1239">4.4 看电视</text>
+  <rect x="264" y="1150" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1178" class="formula-sm">情感 b=+0.036, p=0.026* ｜ 认知 b=0.062, p&lt;0.001***</text>
+  <text x="708" y="1160" class="note">方向相反的双向效应：情感显著提升、认知显著削弱，</text>
+  <text x="708" y="1177" class="note">且对认知信任的削弱幅度大于对情感信任的提升幅度</text>
+
+  <!-- Row 4.5 上网 -->
+  <rect x="64" y="1206" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1234" text-anchor="middle" class="step-text" fill="#9f1239">4.5 上网（互联网）</text>
+  <rect x="264" y="1206" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1234" class="formula-sm">情感 b=−0.080, p&lt;0.001*** ｜ 认知 b=0.063, p&lt;0.001***</text>
+  <text x="708" y="1216" class="note">唯一同时削弱两类信任的媒介，</text>
+  <text x="708" y="1233" class="note">且对情感信任的削弱幅度最大</text>
+
+  <!-- Row 4.6 控制变量 -->
+  <rect x="64" y="1262" width="184" height="34" fill="#fff1f2" stroke="#fecdd3" class="step-badge"/>
+  <text x="156" y="1290" text-anchor="middle" class="step-text" fill="#9f1239">4.6 控制变量与稳健性</text>
+  <rect x="264" y="1262" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1290" class="formula-sm">年龄/健康/社会地位*** · 收入 n.s. · 性别(认知) b=0.11**</text>
+  <text x="708" y="1272" class="note">年龄、健康、社会地位对两类信任均显著；年收入均不显著（p&gt;0.25）；</text>
+  <text x="708" y="1289" class="note">性别仅认知模型显著（女性＞男性）；系数衰减但符号与显著性结构稳定</text>
+
+  <line x1="594" y1="1322" x2="594" y2="1344" class="flow-arrow"/>
+
+  <!-- ====================================================================== -->
+  <!-- 阶段 5：结论与机制归因 -->
+  <!-- ====================================================================== -->
+  <rect x="44" y="1348" width="1100" height="304" class="card"/>
+  <path d="M 44,1360 Q 44,1348 56,1348 L 1132,1348 Q 1144,1348 1144,1360 L 1144,1388 L 44,1388 Z" fill="url(#gradStage5)"/>
+  <text x="68" y="1374" class="stage-title">5. 结论与机制归因（假设检验 → 作用机制阐释）</text>
+  <text x="1120" y="1373" text-anchor="end" class="stage-tag">H1、H2 得到支持 · 方向系统性分化</text>
+
+  <rect x="45" y="1388" width="1098" height="26" class="col-header"/>
+  <text x="68" y="1405" class="col-title">结论 / 机制</text>
+  <text x="268" y="1405" class="col-title">核心命题表述</text>
+  <text x="708" y="1405" class="col-title">机制阐释</text>
+
+  <!-- Row 5.1 -->
+  <rect x="64" y="1424" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1452" text-anchor="middle" class="step-text" fill="#5b21b6">5.1 假设检验结论</text>
+  <rect x="264" y="1424" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1452" class="formula">H₁ ✓ 支持 ;  H₂ ✓ 支持</text>
+  <text x="708" y="1442" class="note">媒介使用对人际信任的影响总体显著，且在不同媒介类型与信任</text>
+  <text x="708" y="1459" class="note">维度上呈系统性方向分化——<tspan class="note-bold">同一媒介可提升一维、削弱另一维</tspan></text>
+
+  <!-- Row 5.2 -->
+  <rect x="64" y="1480" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1508" text-anchor="middle" class="step-text" fill="#5b21b6">5.2 传统媒体机制</text>
+  <rect x="264" y="1480" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1508" class="formula">把关人机制 + “正面报道为主”框架 → 正面印象</text>
+  <text x="708" y="1498" class="note">报纸、杂志内容经专业把关与正面框架筛选，长期接触塑造</text>
+  <text x="708" y="1515" class="note">对社会成员的正面印象，对信任具选择性正向效应</text>
+
+  <!-- Row 5.3 -->
+  <rect x="64" y="1536" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1564" text-anchor="middle" class="step-text" fill="#5b21b6">5.3 电视的双向机制</text>
+  <rect x="264" y="1536" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1564" class="formula">视觉沉浸 → 情感信任↑ ；娱乐化负面内容 → 认知信任↓</text>
+  <text x="708" y="1554" class="note">视觉沉浸性调动情绪反应与情感卷入，提升情感信任；</text>
+  <text x="708" y="1571" class="note">娱乐化负面内容削弱理性认知信任，净效应为认知侵蚀</text>
+
+  <!-- Row 5.4 -->
+  <rect x="64" y="1592" width="184" height="34" fill="#f5f3ff" stroke="#ddd6fe" class="step-badge"/>
+  <text x="156" y="1620" text-anchor="middle" class="step-text" fill="#5b21b6">5.4 互联网的双向侵蚀</text>
+  <rect x="264" y="1592" width="424" height="34" class="formula-box"/>
+  <text x="282" y="1620" class="formula">拟态环境 + 浅交往/脱域交往 → 双向侵蚀</text>
+  <text x="708" y="1602" class="note">情绪化议题、标题式速读与算法推荐共同构成“拟态环境”；</text>
+  <text x="708" y="1619" class="note">线上“浅交往、脱域交往”替代深度人际互动，两类信任同时受损</text>
+
+  <text x="600" y="1682" text-anchor="middle" class="footer">建模路线：研究假设 → CGSS 三期数据（2013 / 2015 / 2017）→ 变量设定（Massey 二维信任拆解）→ 有序 Logistic 回归（四模型稳健性设计）→ 效应检验与机制归因</text>
+</svg>
