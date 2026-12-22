@@ -66,7 +66,7 @@
   <rect width="1220" height="1840" class="bg"/>
 
   <!-- 顶部标题栏 -->
-  <text x="594" y="40" text-anchor="middle" class="main-title">GAT 谣言检测核心流程（Twitter15 训练 → Twitter16 跨数据集评估）</text>
+  <text x="594" y="40" text-anchor="middle" class="main-title">GAT 图神经网络谣言检测核心流程（复现论文）</text>
   <text x="594" y="64" text-anchor="middle" class="sub-title">1. 双数据集准备 (Twitter15 &amp; 16)  →  2. DeepGAT 模型(精简四步)  →  3. Twitter15 训练  →  4. 加载权重评估 Twitter16  →  5. 评估指标  →  6. 预测结果统计</text>
 
   <!-- ====================================================================== -->

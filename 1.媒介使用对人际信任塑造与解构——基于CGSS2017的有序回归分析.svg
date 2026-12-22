@@ -47,7 +47,7 @@
 
   <rect width="1200" height="1700" class="bg"/>
 
-  <text x="600" y="40" text-anchor="middle" class="main-title">媒介使用对人际信任的塑造与解构——有序回归建模流程（公式推演）</text>
+  <text x="600" y="40" text-anchor="middle" class="main-title">媒介使用对人际信任塑造与解构——基于CGSS2017的有序回归分析</text>
   <text x="600" y="64" text-anchor="middle" class="sub-title">1. 假设与数据（CGSS 三期）  →  2. 变量设定（Massey 二维信任）  →  3. 有序 Logistic 回归（四模型）  →  4. 实证结果  →  5. 结论与机制归因</text>
 
   <!-- ====================================================================== -->

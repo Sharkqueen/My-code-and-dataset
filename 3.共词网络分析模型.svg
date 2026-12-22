@@ -43,7 +43,7 @@
 
   <rect width="1200" height="1340" class="bg"/>
 
-  <text x="600" y="40" text-anchor="middle" class="main-title">共词网络分析建模流程（公式推演与符号注释）</text>
+  <text x="600" y="40" text-anchor="middle" class="main-title">共词网络分析模型</text>
   <text x="600" y="64" text-anchor="middle" class="sub-title">1. 爬虫语料与双层设计  →  2. 共词矩阵构建（原始频次）  →  3. Gephi + Louvain 模块化社区检测  →  4. 实证结果与理论阐释</text>
 
   <!-- ====================================================================== -->

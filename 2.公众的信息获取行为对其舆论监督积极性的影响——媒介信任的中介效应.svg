@@ -56,7 +56,7 @@
 
   <rect width="1200" height="1700" class="bg"/>
 
-  <text x="600" y="40" text-anchor="middle" class="main-title">信息获取行为对舆论监督积极性的影响——媒介信任中介效应建模流程（公式推演）</text>
+  <text x="600" y="40" text-anchor="middle" class="main-title">公众的信息获取行为对其舆论监督积极性的影响——媒介信任的中介效应</text>
   <text x="600" y="64" text-anchor="middle" class="sub-title">1. 假设与数据  →  2. 变量设定与测量  →  3. 双组并行中介模型（Mplus）  →  4. 实证结果（遮掩 / 完全中介）  →  5. 假设检验与政策含义</text>
 
   <!-- ====================================================================== -->
